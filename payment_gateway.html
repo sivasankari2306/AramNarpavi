@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway - Aram Narpavi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .payment-container {
+            max-width: 800px;
+            margin: 100px auto 50px;
+            padding: 0 20px;
+        }
+        
+        .payment-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .payment-header h1 {
+            color: #583922;
+            margin-bottom: 10px;
+        }
+        
+        .payment-methods {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .payment-method {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover {
+            border-color: #583922;
+        }
+        
+        .payment-method.selected {
+            border-color: #583922;
+            background: #f9f5f0;
+        }
+
+        .checkout-steps {
+            display: flex;
+            justify-content: center;
+            margin: 130px auto 20px; 
+            max-width: 800px;
+            padding: 0 20px;
+            position: relative; /* Prevents interference with fixed nav */
+            z-index: 1;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 0 10px;
+            color: #999;
+        }
+        
+        .step.active {
+            color: #583922;
+            font-weight: 500;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        .step.active .step-number {
+            background: #583922;
+            color: white;
+        }
+        
+        .method-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .method-icon {
+            font-size: 24px;
+            color: #583922;
+            width: 40px;
+            height: 40px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .method-name {
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .method-description {
+            color: #666;
+            font-size: 14px;
+            margin-left: 55px;
+        }
+        
+        .payment-form {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .payment-form.active {
+            display: block;
+        }
+        
+        .card-icons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .card-icon {
+            width: 40px;
+            height: 25px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .upi-id {
+            font-size: 18px;
+            color: #583922;
+            font-weight: 500;
+            text-align: center;
+            padding: 20px;
+            background: #f9f5f0;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .order-review {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .order-review h3 {
+            color: #583922;
+            margin-bottom: 20px;
+        }
+        
+        .order-items {
+            margin-bottom: 20px;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .order-total {
+            font-size: 18px;
+            font-weight: 700;
+            color: #583922;
+            text-align: right;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav">
+            <img src="img/aramnarpavi.jpg" alt="Aram Narpavi Logo">
+            <label class="logo">Aram<span>Nar</span>pavi</label>
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="product.html">Products</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Checkout Steps -->
+    <div class="checkout-steps">
+        <div class="step completed">
+            <div class="step-number"><i class="fa fa-check"></i></div>
+            <span>Address</span>
+        </div>
+        <div class="step completed">
+            <div class="step-number"><i class="fa fa-check"></i></div>
+            <span>Order Summary</span>
+        </div>
+        <div class="step active">
+            <div class="step-number">3</div>
+            <span>Payment</span>
+        </div>
+    </div>
+
+    <!-- Payment Container -->
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1>Secure Payment</h1>
+            <p>Complete your purchase with secure payment</p>
+        </div>
+        
+        <!-- Order Review -->
+        <div class="order-review">
+            <h3>Order Summary</h3>
+            <div id="payment-order-items" class="order-items">
+                <!-- Order items will be loaded here -->
+            </div>
+            <div class="order-total" id="payment-total">
+                Total: ₹0
+            </div>
+        </div>
+        
+        <!-- Payment Methods -->
+        <div class="payment-methods">
+            <div class="payment-method" onclick="selectPaymentMethod('card')">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fa fa-credit-card"></i>
+                    </div>
+                    <div class="method-name">Credit/Debit Card</div>
+                </div>
+                <div class="method-description">Pay with your credit or debit card</div>
+            </div>
+            
+            <div class="payment-method" onclick="selectPaymentMethod('upi')">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fa fa-mobile"></i>
+                    </div>
+                    <div class="method-name">UPI</div>
+                </div>
+                <div class="method-description">Pay using UPI ID or QR Code</div>
+            </div>
+            
+            <div class="payment-method" onclick="selectPaymentMethod('netbanking')">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fa fa-bank"></i>
+                    </div>
+                    <div class="method-name">Net Banking</div>
+                </div>
+                <div class="method-description">Pay using your bank account</div>
+            </div>
+            
+            <div class="payment-method" onclick="selectPaymentMethod('cod')">
+                <div class="method-header">
+                    <div class="method-icon">
+                        <i class="fa fa-money"></i>
+                    </div>
+                    <div class="method-name">Cash on Delivery</div>
+                </div>
+                <div class="method-description">Pay when you receive your order</div>
+            </div>
+        </div>
+        
+        <!-- Card Payment Form -->
+        <form id="cardForm" class="payment-form">
+            <div class="card-icons">
+                <div class="card-icon">VISA</div>
+                <div class="card-icon">MasterCard</div>
+                <div class="card-icon">Rupay</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label required">Card Number</label>
+                <input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label required">Expiry Date</label>
+                    <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label required">CVV</label>
+                    <input type="text" class="form-control" placeholder="123" maxlength="3" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label required">Name on Card</label>
+                <input type="text" class="form-control" placeholder="John Doe" required>
+            </div>
+            
+            <button type="button" class="btn btn-primary btn-full" onclick="processPayment()">
+                <i class="fa fa-lock"></i> Pay Now
+            </button>
+        </form>
+        
+        <!-- UPI Payment Form -->
+        <div id="upiForm" class="payment-form">
+            <div class="upi-id">
+                a2znuts@upi
+            </div>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                Send payment to this UPI ID or scan the QR code below
+            </p>
+            <div style="text-align: center; margin: 30px 0;">
+                <!-- QR Code Placeholder -->
+                <div style="width: 200px; height: 200px; background: #f0f0f0; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: #666;">
+                    QR Code
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" onclick="processUPIPayment()">
+                I have made the payment
+            </button>
+        </div>
+        
+        <!-- Cash on Delivery Confirmation -->
+        <div id="codForm" class="payment-form">
+            <div style="text-align: center; padding: 30px;">
+                <i class="fa fa-check-circle" style="font-size: 48px; color: #4CAF50; margin-bottom: 20px;"></i>
+                <h3 style="color: #583922; margin-bottom: 15px;">Cash on Delivery Selected</h3>
+                <p style="color: #666; margin-bottom: 30px;">
+                    You can pay in cash when our delivery executive brings your order.
+                    Please keep exact change ready.
+                </p>
+                <button type="button" class="btn btn-primary" onclick="processCODPayment()">
+                    Confirm Order
+                </button>
+            </div>
+        </div>
+        
+        <div class="checkout-buttons">
+            <button onclick="window.location.href='order-summary.html'" class="btn btn-secondary">
+                <i class="fa fa-arrow-left"></i> Back to Order
+            </button>
+        </div>
+    </div>
+
+    <script src="js/checkout-flow.js"></script>
+    <script src="js/session-manager.js"></script>
+    <script src="js/orders.js"></script>
+    <script>
+        let selectedMethod = null;
+        
+        function selectPaymentMethod(method) {
+            selectedMethod = method;
+            
+            // Remove selected class from all methods
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked method
+            event.currentTarget.classList.add('selected');
+            
+            // Hide all forms
+            document.querySelectorAll('.payment-form').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Show selected form
+            if (method === 'card') {
+                document.getElementById('cardForm').style.display = 'block';
+            } else if (method === 'upi') {
+                document.getElementById('upiForm').style.display = 'block';
+            } else if (method === 'cod') {
+                document.getElementById('codForm').style.display = 'block';
+            }
+        }
+        
+        function loadOrderSummary() {
+            const checkoutData = JSON.parse(localStorage.getItem('checkoutData')) || {};
+            const itemsContainer = document.getElementById('payment-order-items');
+            const totalElement = document.getElementById('payment-total');
+            
+            if (checkoutData.orderItems && itemsContainer) {
+                itemsContainer.innerHTML = '';
+                let total = 0;
+                
+                checkoutData.orderItems.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'order-item';
+                    itemElement.innerHTML = `
+                        <span>${item.name} × ${item.quantity}</span>
+                        <span>₹${itemTotal}</span>
+                    `;
+                    itemsContainer.appendChild(itemElement);
+                });
+                
+                if (totalElement) {
+                    totalElement.textContent = `Total: ₹${total}`;
+                }
+            }
+        }
+        
+        function processPayment() {
+            // Validate form
+            const cardNumber = document.querySelector('#cardForm input[placeholder*="Card Number"]').value;
+            const expiry = document.querySelector('#cardForm input[placeholder*="MM/YY"]').value;
+            const cvv = document.querySelector('#cardForm input[placeholder*="CVV"]').value;
+            const name = document.querySelector('#cardForm input[placeholder*="John Doe"]').value;
+            
+            if (!cardNumber || !expiry || !cvv || !name) {
+                alert('Please fill in all card details');
+                return;
+            }
+            
+            // Simulate payment processing
+            alert('Payment successful! Thank you for your order.');
+            
+            // Clear cart and checkout data
+            localStorage.removeItem('cart');
+            localStorage.removeItem('checkoutData');
+            
+            // Redirect to confirmation page
+            window.location.href = 'order-confirmation.html';
+        }
+        
+        function processUPIPayment() {
+            alert('Please complete the UPI payment and then click OK to confirm.');
+            
+            // Clear cart and checkout data
+            localStorage.removeItem('cart');
+            localStorage.removeItem('checkoutData');
+            
+            // Redirect to confirmation page
+            window.location.href = 'order-confirmation.html';
+        }
+        
+        function processCODPayment() {
+            alert('Order confirmed! You will pay when you receive your delivery.');
+            
+            // Clear cart and checkout data
+            localStorage.removeItem('cart');
+            localStorage.removeItem('checkoutData');
+            
+            // Redirect to confirmation page
+            window.location.href = 'order-confirmation.html';
+        }
+        
+        // Load order summary on page load
+        document.addEventListener('DOMContentLoaded', loadOrderSummary);
+
+        // After successful payment
+handleSuccessfulOrder(totalAmount, 'Online Payment');
+
+// Add to payment_gateway.html script or create payment.js
+function processPaymentComplete(paymentMethod) {
+    const user = getCurrentUser();
+    if (!user) {
+        alert('Please login to complete payment');
+        window.location.href = 'main.html';
+        return;
+    }
+    
+    const checkoutData = JSON.parse(localStorage.getItem('checkoutData')) || {};
+    
+    if (!checkoutData.orderItems || checkoutData.orderItems.length === 0) {
+        alert('No order items found');
+        return;
+    }
+    
+    // Create order data
+    const orderData = {
+        items: checkoutData.orderItems,
+        totalAmount: checkoutData.totalAmount || 0,
+        address: checkoutData.address || {},
+        paymentMethod: paymentMethod,
+        userId: user.email,
+        userName: user.name || user.email
+    };
+    
+    // Save order to user's profile
+    const order = saveOrderToUser(orderData);
+    
+    if (order) {
+        // Clear cart if this was a cart checkout
+        if (checkoutData.type === 'cart_checkout') {
+            localStorage.removeItem('cart');
+            localStorage.removeItem(`cart_${user.email}`);
+        }
+        
+        // Clear checkout data
+        localStorage.removeItem('checkoutData');
+        
+        // Redirect to confirmation with order ID
+        window.location.href = `order-confirmation.html?orderId=${order.orderId}`;
+    } else {
+        alert('Failed to save order. Please try again.');
+    }
+}
+
+// Update the payment button functions:
+function processPayment() {
+    // ... validation code ...
+    processPaymentComplete('Credit/Debit Card');
+}
+
+function processUPIPayment() {
+    processPaymentComplete('UPI');
+}
+
+function processCODPayment() {
+    processPaymentComplete('Cash on Delivery');
+}
+
+// Add to payment_gateway.html script or create payment.js
+function processPaymentComplete(paymentMethod) {
+    const user = getCurrentUser();
+    if (!user) {
+        alert('Please login to complete payment');
+        window.location.href = 'main.html';
+        return;
+    }
+    
+    const checkoutData = JSON.parse(localStorage.getItem('checkoutData')) || {};
+    
+    if (!checkoutData.orderItems || checkoutData.orderItems.length === 0) {
+        alert('No order items found');
+        return;
+    }
+    
+    // Calculate total amount
+    let totalAmount = 0;
+    checkoutData.orderItems.forEach(item => {
+        totalAmount += item.price * item.quantity;
+    });
+    
+    // Generate unique order ID
+    const orderId = 'ORD' + Date.now() + Math.floor(Math.random() * 1000);
+    
+    // Create order data
+    const orderData = {
+        orderId: orderId,
+        items: checkoutData.orderItems,
+        totalAmount: totalAmount,
+        address: checkoutData.address || {},
+        paymentMethod: paymentMethod,
+        userId: user.email,
+        userName: user.name || user.email,
+        orderDate: new Date().toISOString(),
+        status: 'Confirmed'
+    };
+    
+    // Save order to localStorage
+    let orders = JSON.parse(localStorage.getItem('user_orders')) || {};
+    if (!orders[user.email]) {
+        orders[user.email] = [];
+    }
+    orders[user.email].push(orderData);
+    localStorage.setItem('user_orders', JSON.stringify(orders));
+    
+    // Also save as current order for confirmation page
+    localStorage.setItem('current_order', JSON.stringify(orderData));
+    
+    // Clear cart if this was a cart checkout
+    if (checkoutData.type === 'cart_checkout') {
+        localStorage.removeItem('cart');
+        localStorage.removeItem(`cart_${user.email}`);
+    }
+    
+    // Clear checkout data
+    localStorage.removeItem('checkoutData');
+    
+    // Redirect to confirmation with order ID
+    window.location.href = `order-confirmation.html?orderId=${orderId}`;
+}
+
+// Update the payment button functions:
+function processPayment() {
+    // ... validation code (keep your existing validation) ...
+    if (validateCardForm()) {
+        processPaymentComplete('Credit/Debit Card');
+    }
+}
+
+function validateCardForm() {
+    const cardNumber = document.querySelector('#cardForm input[placeholder*="Card Number"]').value;
+    const expiry = document.querySelector('#cardForm input[placeholder*="MM/YY"]').value;
+    const cvv = document.querySelector('#cardForm input[placeholder*="CVV"]').value;
+    const name = document.querySelector('#cardForm input[placeholder*="John Doe"]').value;
+    
+    if (!cardNumber || !expiry || !cvv || !name) {
+        alert('Please fill in all card details');
+        return false;
+    }
+    return true;
+}
+
+function processUPIPayment() {
+    alert('Please complete the UPI payment and then click OK to confirm.');
+    processPaymentComplete('UPI');
+}
+
+function processCODPayment() {
+    processPaymentComplete('Cash on Delivery');
+}
+
+// When user clicks "Place Order" button
+document.getElementById('placeOrderBtn').addEventListener('click', function() {
+    const orderData = {
+        orderId: 'ORD' + Date.now(),
+        items: cartItems,
+        totalAmount: total,
+        paymentMethod: selectedPaymentMethod,
+        shippingAddress: selectedAddress
+    };
+    
+    // Save the order
+    saveOrder(orderData);
+    
+    // Redirect to confirmation page
+    window.location.href = `order-confirmation.html?orderId=${orderData.orderId}`;
+});
+
+    </script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>

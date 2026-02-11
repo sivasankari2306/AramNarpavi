@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - A2Z Nuts</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav">
+            <img src="img/logo.JPG" alt="A2Z Nuts Logo">
+            <label class="logo">Aram<span>Nar</span>pavi</label>
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="product.html">Products</a></li>
+                <li><a href="#" id="userIcon">
+                    <i class="fa fa-user"></i>
+                    <span id="userStatus" style="font-size: 12px; display: block;">Guest</span>
+                </a></li>
+                <li><a href="#" id="cartIcon">
+                    <i class="fa fa-shopping-cart"></i>
+                    <span id="cartCount" style="font-size: 12px; display: block;">0</span>
+                </a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Orders Container -->
+    <div class="orders-container">
+        <div class="orders-header">
+            <h1>My Orders</h1>
+            <p>Track and manage your orders</p>
+        </div>
+        
+        <!-- Orders Filter -->
+        <div style="margin-bottom: 30px; display: flex; gap: 10px; justify-content: center;">
+            <button onclick="filterOrders('all')" class="btn-secondary">All Orders</button>
+            <button onclick="filterOrders('pending')" class="btn-secondary">Pending</button>
+            <button onclick="filterOrders('delivered')" class="btn-secondary">Delivered</button>
+            <button onclick="filterOrders('cancelled')" class="btn-secondary">Cancelled</button>
+        </div>
+        
+        <div id="orders-container">
+            <!-- Orders will be loaded here -->
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <p>Need help with your order?</p>
+            <button onclick="contactSupport()" class="btn-primary">
+                <i class="fa fa-headphones"></i> Contact Support
+            </button>
+        </div>
+    </div>
+
+    <!-- User Dropdown and Cart -->
+    <div id="userDropdown" class="user-dropdown" style="display: none;">
+        <div id="userInfo" style="display: none;">
+            <p>Welcome, <span id="userName"></span></p>
+            <hr>
+            <a href="#" onclick="viewProfile()">My Profile</a>
+            <a href="#" onclick="viewOrders()">My Orders</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+        <div id="guestMenu">
+            <a href="#" onclick="showLoginModal()">Login</a>
+            <a href="#" onclick="showSignupModal()">Sign Up</a>
+        </div>
+    </div>
+    
+    <div id="cart" class="cart-sidebar" style="display: none;">
+        <div class="cart-header">
+            <h2>Your Shopping Cart</h2>
+            <button onclick="toggleCart()" class="close-cart">&times;</button>
+        </div>
+        <ul id="cartItems"></ul>
+        <div class="cart-footer">
+            <h3 id="cartTotal">Total: ₹0</h3>
+            <button onclick="checkout()" class="checkout-btn">Shop Now (Pay All)</button>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+  <!-- Replace the script section in orders.html with this: -->
+<script>
+    // Load user orders
+    function loadUserOrders() {
+        const user = JSON.parse(localStorage.getItem('current_user'));
+        if (!user) {
+            window.location.href = 'main.html';
+            return;
+        }
+        
+        // Check for both possible order storage keys
+        const userOrders1 = JSON.parse(localStorage.getItem('user_orders')) || {};
+        const userOrders2 = JSON.parse(localStorage.getItem('a2z_orders')) || [];
+        
+        let orders = [];
+        
+        // Try to get orders from user_orders (keyed by email)
+        if (userOrders1[user.email]) {
+            orders = userOrders1[user.email];
+        } 
+        // Try to get from a2z_orders (array of orders)
+        else if (userOrders2.length > 0) {
+            orders = userOrders2.filter(order => order.email === user.email);
+        }
+        
+        displayOrders(orders);
+    }
+    
+    // Display orders
+    function displayOrders(orders) {
+        const container = document.getElementById('orders-container');
+        
+        if (orders.length === 0) {
+            container.innerHTML = `
+                <div style="text-align: center; padding: 50px;">
+                    <i class="fa fa-shopping-bag" style="font-size: 48px; color: #ddd; margin-bottom: 20px;"></i>
+                    <h3 style="color: #666;">No orders yet</h3>
+                    <p style="color: #999;">Start shopping to see your orders here</p>
+                    <a href="product.html" class="btn-primary" style="margin-top: 20px;">Start Shopping</a>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = orders.map(order => {
+            // Use correct order ID field
+            const orderId = order.orderId || order.id || `ORD-${Math.random().toString(36).substr(2, 9)}`;
+            const orderDate = order.orderDate || order.date || new Date().toISOString();
+            const items = order.items || [];
+            const total = order.totalAmount || order.total || 0;
+            const status = order.status || 'pending';
+            
+            return `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <span class="order-id">Order #${orderId}</span>
+                            <span class="order-date">Placed on ${new Date(orderDate).toLocaleDateString()}</span>
+                        </div>
+                        <span class="order-status status-${status}">${status}</span>
+                    </div>
+                    
+                    <div class="order-items">
+                        ${items.slice(0, 2).map(item => `
+                            <div class="order-item">
+                                <span>${item.name} × ${item.quantity || item.qty || 1}</span>
+                                <span>₹${item.price * (item.quantity || item.qty || 1)}</span>
+                            </div>
+                        `).join('')}
+                        ${items.length > 2 ? `<div style="text-align: center; color: #666; padding: 10px;">+${items.length - 2} more items</div>` : ''}
+                    </div>
+                    
+                    <div class="order-footer">
+                        <span class="order-total">Total: ₹${total}</span>
+                        <div class="order-actions">
+                            <button onclick="viewOrderDetails('${orderId}')">View Details</button>
+                            ${status === 'pending' || status === 'Processing' ? `<button onclick="cancelOrder('${orderId}')" style="background: #ffebee; color: #c62828; margin-left: 10px;">Cancel</button>` : ''}
+                            ${status === 'delivered' ? `<button onclick="reorder('${orderId}')" style="margin-left: 10px;">Reorder</button>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    // Filter orders
+    function filterOrders(status) {
+        const user = JSON.parse(localStorage.getItem('current_user'));
+        
+        // Check both storage locations
+        const userOrders1 = JSON.parse(localStorage.getItem('user_orders')) || {};
+        const userOrders2 = JSON.parse(localStorage.getItem('a2z_orders')) || [];
+        
+        let orders = [];
+        
+        if (userOrders1[user.email]) {
+            orders = userOrders1[user.email];
+        } else if (userOrders2.length > 0) {
+            orders = userOrders2.filter(order => order.email === user.email);
+        }
+        
+        if (status !== 'all') {
+            orders = orders.filter(order => (order.status || 'pending').toLowerCase() === status);
+        }
+        
+        displayOrders(orders);
+    }
+    
+    // View order details
+    function viewOrderDetails(orderId) {
+        localStorage.setItem('current_order_view', orderId);
+        window.location.href = 'order-details.html';
+    }
+    
+    // Cancel order
+    function cancelOrder(orderId) {
+        if (confirm('Are you sure you want to cancel this order?')) {
+            const user = JSON.parse(localStorage.getItem('current_user'));
+            
+            // Try to update in user_orders
+            const userOrders1 = JSON.parse(localStorage.getItem('user_orders')) || {};
+            let orders1 = userOrders1[user.email] || [];
+            let orderIndex = orders1.findIndex(o => o.id === orderId);
+            
+            if (orderIndex !== -1) {
+                orders1[orderIndex].status = 'cancelled';
+                userOrders1[user.email] = orders1;
+                localStorage.setItem('user_orders', JSON.stringify(userOrders1));
+            }
+            
+            // Try to update in a2z_orders
+            const userOrders2 = JSON.parse(localStorage.getItem('a2z_orders')) || [];
+            if (userOrders2.length > 0) {
+                const orderIndex2 = userOrders2.findIndex(o => o.orderId === orderId && o.email === user.email);
+                if (orderIndex2 !== -1) {
+                    userOrders2[orderIndex2].status = 'cancelled';
+                    localStorage.setItem('a2z_orders', JSON.stringify(userOrders2));
+                }
+            }
+            
+            loadUserOrders();
+            
+            // Show success message
+            if (typeof showMessage === 'function') {
+                showMessage('Order cancelled successfully!', 'success');
+            } else {
+                alert('Order cancelled successfully!');
+            }
+        }
+    }
+    
+    // Reorder - FIXED VERSION
+    function reorder(orderId) {
+        const user = JSON.parse(localStorage.getItem('current_user'));
+        
+        // Find the order
+        let order = null;
+        
+        // Look in user_orders
+        const userOrders1 = JSON.parse(localStorage.getItem('user_orders')) || {};
+        const orders1 = userOrders1[user.email] || [];
+        order = orders1.find(o => o.id === orderId);
+        
+        // If not found, look in a2z_orders
+        if (!order) {
+            const userOrders2 = JSON.parse(localStorage.getItem('a2z_orders')) || [];
+            order = userOrders2.find(o => o.orderId === orderId && o.email === user.email);
+        }
+        
+        if (order && order.items) {
+            // Get existing cart
+            const existingCart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Add all items from order to cart
+            order.items.forEach(item => {
+                const existingItem = existingCart.find(cartItem => cartItem.id === item.id);
+                
+                if (existingItem) {
+                    existingItem.qty += (item.quantity || item.qty || 1);
+                } else {
+                    existingCart.push({
+                        id: item.id,
+                        name: item.name,
+                        price: item.price,
+                        qty: (item.quantity || item.qty || 1)
+                    });
+                }
+            });
+            
+            // Save cart
+            localStorage.setItem('cart', JSON.stringify(existingCart));
+            
+            // Update cart in user storage
+            if (user) {
+                const userCarts = JSON.parse(localStorage.getItem('user_carts')) || {};
+                userCarts[user.email] = existingCart;
+                localStorage.setItem('user_carts', JSON.stringify(userCarts));
+            }
+            
+            // Show success message
+            if (typeof showMessage === 'function') {
+                showMessage('Items added to cart!', 'success');
+            } else {
+                alert('Items added to cart!');
+            }
+            
+            // Update cart display if cart.js is loaded
+            if (typeof updateCartDisplay === 'function') {
+                updateCartDisplay();
+                updateCartCount();
+            }
+            
+            // Redirect to products page
+            setTimeout(() => {
+                window.location.href = 'product.html';
+            }, 1000);
+        }
+    }
+    
+    // Contact support
+    function contactSupport() {
+        window.location.href = 'contact.html';
+    }
+    
+    // View orders (for user dropdown)
+    function viewOrders() {
+        window.location.href = 'orders.html';
+    }
+    
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', loadUserOrders);
+</script>
+</body>
+</html>

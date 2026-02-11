@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Aram Narpavi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        /* Your original internal styles preserved exactly */
+        .profile-nav {
+            display: flex;
+            justify-content: center;
+            background: #f9f5f0;
+            padding: 15px;
+            margin-top: 105px;
+            /* position: sticky; */
+            top: 120px;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .profile-nav a {
+            padding: 10px 20px;
+            color: #583922;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 0 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .profile-nav a.active,
+        .profile-nav a:hover {
+            background: #583922;
+            color: white;
+        }
+
+        .profile-container {
+            margin-top: 60px;
+        }
+        
+        .profile-section {
+            display: none;
+            padding: 30px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 400px;
+        }
+        
+        .profile-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Address Card Styles */
+        .address-card { 
+            background: white; 
+            border: 1px solid #ddd; 
+            border-radius: 8px; 
+            padding: 20px; 
+            margin-bottom: 15px; 
+            position: relative; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+        }
+        
+        .address-card h3 {
+            margin-top: 0;
+            color: #583922;
+        }
+        
+        .address-card button {
+            margin-right: 10px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .address-card button:first-of-type {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .address-card button:last-of-type {
+            background: #f44336;
+            color: white;
+        }
+        
+        /* Order Card Styles */
+        .order-card { 
+            background: white; 
+            border-radius: 10px; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+            border: 1px solid #eee; 
+        }
+        
+        .order-card h3 {
+            margin-top: 0;
+            color: #583922;
+        }
+        
+        .order-card p {
+            margin: 5px 0;
+        }
+        
+        .order-card button {
+            background: #583922;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        /* Profile Info Section */
+        .profile-info-section { 
+            background: #f9f5f0; 
+            padding: 25px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            width: 150px;
+            color: #583922;
+        }
+        
+        .info-value {
+            flex: 1;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background: #583922;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        
+        .btn-add-address {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        
+        .btn-primary:hover, .btn-add-address:hover {
+            opacity: 0.9;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #583922;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        /* Cart Sidebar Styles */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 350px;
+            height: 100%;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+        }
+        
+        .cart-header {
+            padding: 20px;
+            background: #f9f5f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-header h2 {
+            margin: 0;
+            color: #583922;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            color: #583922;
+        }
+        
+        #cartItems {
+            flex: 1;
+            padding: 20px;
+            margin: 0;
+            overflow-y: auto;
+            list-style: none;
+        }
+        
+        #cartItems li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-footer {
+            padding: 20px;
+            background: #f9f5f0;
+            border-top: 1px solid #ddd;
+        }
+        
+        #cartTotal {
+            margin: 0 0 15px 0;
+            color: #583922;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: #583922;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        /* User Dropdown Styles */
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            min-width: 200px;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .user-dropdown.show {
+            display: block;
+        }
+        
+        .user-dropdown a {
+            display: block;
+            padding: 10px 15px;
+            color: #333;
+            text-decoration: none;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .user-dropdown a:hover {
+            background: #f9f5f0;
+            color: #583922;
+        }
+        
+        .user-dropdown hr {
+            margin: 5px 0;
+            border: none;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .modal-content h2 {
+            margin-top: 0;
+            color: #583922;
+        }
+        
+        .modal-content .close {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: #583922;
+        }
+        
+        .modal-content input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .modal-content button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: #583922;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <div class="logo-container">
+                <img src="img/aramnarpavi.jpg" alt="" style="width:70px; height:70px; border-radius:50px;"> 
+                <label class="logo">Aram<span>Nar</span>pavi</label>
+            </div>
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="product.html">Products</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                
+                <!-- Cart Icon -->
+                <li>
+                    <a href="#" id="cartIcon">
+                        <i class="fa fa-shopping-cart"></i>
+                        <span id="cartCount" class="cart-badge">0</span>
+                    </a>
+                </li>
+                
+                <!-- User Icon with Dropdown -->
+                <li style="position: relative;" id="userMenuContainer">
+                    <a href="#" id="userIcon">
+                        <i class="fa fa-user"></i>
+                        <span id="userStatus" style="font-size: 12px; margin-left: 5px;">Guest</span>
+                    </a>
+                    <div id="userDropdown" class="user-dropdown">
+                        <div id="userInfo" style="display: none;">
+                            <p style="padding: 10px 15px; margin: 0; font-weight: bold; color: #583922;">Welcome, <span id="userName"></span></p>
+                            <hr>
+                            <a href="profile.html"><i class="fa fa-user"></i> My Profile</a>
+                            <a href="#" onclick="showSection('orders'); closeDropdown();"><i class="fa fa-shopping-bag"></i> My Orders</a>
+                            <a href="#" id="logoutBtn"><i class="fa fa-sign-out"></i> Logout</a>
+                        </div>
+                        <div id="guestMenu">
+                            <a href="#" id="loginBtn"><i class="fa fa-sign-in"></i> Login</a>
+                            <a href="#" id="signupBtn"><i class="fa fa-user-plus"></i> Sign Up</a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>   
+
+    <div class="profile-nav">
+        <a href="javascript:void(0)" data-section="personal" class="active">Personal Info</a>
+        <a href="javascript:void(0)" data-section="addresses">Addresses</a>
+        <a href="javascript:void(0)" data-section="orders">My Orders</a>
+        <a href="javascript:void(0)" data-section="security">Security</a>
+    </div>
+
+    <div class="profile-container">
+        <!-- Personal Info Section -->
+        <div id="personal-section" class="profile-section active">
+            <div class="profile-header">
+                <h1>Personal Information</h1>
+                <p>Manage your personal details and preferences</p>
+            </div>
+            <div class="profile-sections">
+                <div class="profile-info-section">
+                    <h2>Basic Information</h2>
+                    <div class="profile-info">
+                        <div class="info-row">
+                            <span class="info-label">Full Name:</span> 
+                            <span class="info-value" id="profile-name">Loading...</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email:</span> 
+                            <span class="info-value" id="profile-email">Loading...</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Phone:</span> 
+                            <span class="info-value" id="profile-phone">Loading...</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Address:</span> 
+                            <span class="info-value" id="profile-address">Loading...</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Member Since:</span> 
+                            <span class="info-value" id="profile-joined">Loading...</span>
+                        </div>
+                    </div>
+                    <button id="editPersonalBtn" class="btn-primary"><i class="fa fa-edit"></i> Edit Information</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Addresses Section -->
+        <div id="addresses-section" class="profile-section">
+            <div class="profile-header">
+                <h1>My Addresses</h1>
+                <p>Manage your delivery addresses</p>
+            </div>
+            <div id="addresses-list">
+                <p style="text-align: center; color: #666;">Loading addresses...</p>
+            </div>
+            <button id="addAddressBtn" class="btn-add-address"><i class="fa fa-plus"></i> Add New Address</button>
+        </div>
+
+        <!-- Orders Section -->
+        <div id="orders-section" class="profile-section">
+            <div class="profile-header">
+                <h1>My Orders</h1>
+                <p>View your order history</p>
+            </div>
+            <div id="orders-list">
+                <p style="text-align: center; color: #666;">Loading orders...</p>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <!-- <button id="refreshOrdersBtn" class="btn-primary"><i class="fa fa-refresh"></i> Refresh Orders</button> -->
+                <a href="product.html" class="btn-primary" style="margin-left: 10px; display: inline-block; text-decoration: none;">
+                    <i class="fa fa-shopping-bag"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+
+        <!-- Security Section -->
+        <div id="security-section" class="profile-section">
+            <div class="profile-header">
+                <h1>Security</h1>
+                <p>Manage your password and account security</p>
+            </div>
+            <div class="profile-info-section">
+                <form id="passwordForm">
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Update Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Shopping Cart</h2>
+            <button id="closeCartBtn" class="close-cart">&times;</button>
+        </div>
+        <ul id="cartItems">
+            <li style="text-align: center; padding: 20px; color: #666;">Your cart is empty</li>
+        </ul>
+        <div class="cart-footer">
+            <h3 id="cartTotal">Total: ₹0</h3>
+            <button id="checkoutBtn" class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeLoginModal">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px;">
+                Don't have an account? <a href="#" id="showSignupFromLogin" style="color: #583922; text-decoration: underline;">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeSignupModal">&times;</span>
+            <h2>Sign Up</h2>
+            <form id="signupForm">
+                <input type="text" id="signupName" placeholder="Full Name" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="tel" id="signupPhone" placeholder="Phone Number" required>
+                <input type="password" id="signupPassword" placeholder="Password" required>
+                <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required>
+                <button type="submit">Sign Up</button>
+            </form>
+            <p style="text-align: center; margin-top: 15px;">
+                Already have an account? <a href="#" id="showLoginFromSignup" style="color: #583922; text-decoration: underline;">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Global user management functions
+        function getCurrentUser() {
+            // Check multiple possible keys for user data
+            const currentUser = localStorage.getItem('current_user');
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            const user = localStorage.getItem('user');
+            
+            if (currentUser) {
+                return JSON.parse(currentUser);
+            } else if (loggedInUser) {
+                return JSON.parse(loggedInUser);
+            } else if (user) {
+                return JSON.parse(user);
+            }
+            
+            return null;
+        }
+        
+        function isUserLoggedIn() {
+            return getCurrentUser() !== null;
+        }
+        
+        function updateUserUI() {
+            const user = getCurrentUser();
+            const userStatus = document.getElementById('userStatus');
+            const userDropdown = document.getElementById('userDropdown');
+            const userInfo = document.getElementById('userInfo');
+            const guestMenu = document.getElementById('guestMenu');
+            
+            if (user) {
+                // User is logged in
+                userStatus.textContent = user.name || user.email;
+                userStatus.style.color = '#4CAF50';
+                userInfo.style.display = 'block';
+                guestMenu.style.display = 'none';
+                
+                // Update profile page if elements exist
+                const userNameElement = document.getElementById('userName');
+                if (userNameElement) {
+                    userNameElement.textContent = user.name || user.email;
+                }
+            } else {
+                // User is guest
+                userStatus.textContent = 'Guest';
+                userStatus.style.color = '#666';
+                userInfo.style.display = 'none';
+                guestMenu.style.display = 'block';
+            }
+        }
+        
+        function logout() {
+            // Clear user session
+            localStorage.removeItem('current_user');
+            localStorage.removeItem('loggedInUser');
+            localStorage.removeItem('user');
+            
+            // Update UI
+            updateUserUI();
+            
+            // Close dropdown
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.remove('show');
+            
+            // Redirect to home page
+            alert('You have been logged out successfully!');
+            window.location.href = 'main.html';
+        }
+        
+        // Cart functions
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            
+            cartCount.textContent = totalItems;
+            cartCount.style.display = totalItems > 0 ? 'inline' : 'none';
+        }
+        
+        function loadCartItems() {
+            const cartItemsElement = document.getElementById('cartItems');
+            const cartTotalElement = document.getElementById('cartTotal');
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            cartItemsElement.innerHTML = '';
+            let total = 0;
+            
+            if (cart.length === 0) {
+                cartItemsElement.innerHTML = '<li style="text-align: center; padding: 20px; color: #666;">Your cart is empty</li>';
+                cartTotalElement.textContent = 'Total: ₹0';
+                return;
+            }
+            
+            cart.forEach(item => {
+                const itemTotal = (item.price || 0) * (item.quantity || 1);
+                total += itemTotal;
+                
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small>₹${item.price} x ${item.quantity || 1}</small>
+                        </div>
+                        <div>
+                            ₹${itemTotal}
+                        </div>
+                    </div>
+                `;
+                cartItemsElement.appendChild(li);
+            });
+            
+            cartTotalElement.textContent = `Total: ₹${total}`;
+        }
+        
+        function toggleCart() {
+            const cart = document.getElementById('cart');
+            const overlay = document.getElementById('cartOverlay');
+            
+            if (cart.style.display === 'flex' || cart.style.display === 'block') {
+                cart.style.display = 'none';
+                overlay.style.display = 'none';
+            } else {
+                cart.style.display = 'flex';
+                overlay.style.display = 'block';
+                loadCartItems();
+            }
+        }
+        
+        function checkout() {
+            const user = getCurrentUser();
+            
+            if (!user) {
+                alert('Please login to proceed with checkout');
+                showLoginModal();
+                toggleCart();
+                return;
+            }
+            
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cart.length === 0) {
+                alert('Your cart is empty');
+                return;
+            }
+            
+            // Save cart data for checkout
+            localStorage.setItem('checkoutData', JSON.stringify({
+                items: cart,
+                total: cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0)
+            }));
+            
+            toggleCart();
+            window.location.href = 'address.html';
+        }
+        
+        // Modal functions
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+            closeDropdown();
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        
+        function showSignupModal() {
+            document.getElementById('signupModal').style.display = 'flex';
+            closeDropdown();
+        }
+        
+        function closeSignupModal() {
+            document.getElementById('signupModal').style.display = 'none';
+        }
+        
+        // User dropdown functions
+        function toggleUserDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('show');
+        }
+        
+        function closeDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.remove('show');
+        }
+        
+        // Profile navigation
+        function showSection(sectionId) {
+            // Update navigation
+            document.querySelectorAll('.profile-nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === sectionId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update sections
+            document.querySelectorAll('.profile-section').forEach(section => {
+                section.classList.remove('active');
+                if (section.id === `${sectionId}-section`) {
+                    section.classList.add('active');
+                }
+            });
+            
+            // Load section-specific data
+            if (sectionId === 'addresses') {
+                loadAddresses();
+            } else if (sectionId === 'orders') {
+                loadOrders();
+            }
+        }
+        
+        // Profile data functions
+        function loadUserData() {
+            const user = getCurrentUser();
+            
+            if (!user) {
+                // Redirect to login if not logged in
+                alert('Please login to view your profile');
+                window.location.href = 'main.html';
+                return;
+            }
+            
+            // Update profile info
+            document.getElementById('profile-name').textContent = user.name || 'Not set';
+            document.getElementById('profile-email').textContent = user.email || 'Not set';
+            document.getElementById('profile-phone').textContent = user.phone || 'Not set';
+            document.getElementById('profile-address').textContent = user.address || 'Not set';
+            document.getElementById('profile-joined').textContent = user.createdAt ? 
+                new Date(user.createdAt).toLocaleDateString() : 'Today';
+        }
+        
+        function loadAddresses() {
+            const addressesList = document.getElementById('addresses-list');
+            const user = getCurrentUser();
+            
+            if (!user) return;
+            
+            // Get addresses from user data
+            const addresses = user.addresses || [];
+            
+            if (addresses.length === 0) {
+                addressesList.innerHTML = '<p style="text-align: center; color: #666;">No addresses saved yet. Add your first address!</p>';
+                return;
+            }
+            
+            let html = '';
+            addresses.forEach((address, index) => {
+                html += `
+                    <div class="address-card">
+                        <h3>${address.name || 'Address ' + (index + 1)}</h3>
+                        <p>${address.street || address.addressLine1 || ''}</p>
+                        <p>${address.city || ''}, ${address.state || ''} ${address.zip || address.pincode || ''}</p>
+                        <p>Phone: ${address.phone || 'Not provided'}</p>
+                        <button onclick="editAddress(${index})">Edit</button>
+                        <button onclick="deleteAddress(${index})">Delete</button>
+                    </div>
+                `;
+            });
+            
+            addressesList.innerHTML = html;
+        }
+        
+       function loadOrders() {
+    const ordersList = document.getElementById('orders-list');
+    const user = getCurrentUser();
+    
+    if (!user) {
+        ordersList.innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <i class="fa fa-exclamation-triangle" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
+                <h3 style="color: #666;">Please Login</h3>
+                <p style="color: #888;">You need to login to view your orders.</p>
+                <button onclick="showLoginModal()" style="margin-top: 20px; padding: 10px 20px; background: #583922; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Login Now
+                </button>
+            </div>
+        `;
+        return;
+    }
+    
+    // Get orders from the new user_orders structure
+    const userOrdersData = JSON.parse(localStorage.getItem('user_orders')) || {};
+    const userOrders = userOrdersData[user.email] || [];
+    
+    // Fallback to old a2z_orders if no orders in new structure
+    if (userOrders.length === 0) {
+        const allOrders = JSON.parse(localStorage.getItem('a2z_orders')) || [];
+        const oldUserOrders = allOrders.filter(order => order.email === user.email || order.userEmail === user.email);
+        
+        if (oldUserOrders.length > 0) {
+            // Migrate old orders to new structure
+            if (!userOrdersData[user.email]) {
+                userOrdersData[user.email] = oldUserOrders;
+                localStorage.setItem('user_orders', JSON.stringify(userOrdersData));
+            }
+            userOrders.push(...oldUserOrders);
+        }
+    }
+    
+    if (userOrders.length === 0) {
+        ordersList.innerHTML = `
+            <div style="text-align: center; padding: 40px;">
+                <i class="fa fa-shopping-bag" style="font-size: 48px; color: #ccc; margin-bottom: 20px;"></i>
+                <h3 style="color: #666;">No Orders Yet</h3>
+                <p style="color: #888;">You haven't placed any orders yet.</p>
+                <a href="product.html" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background: #583922; color: white; text-decoration: none; border-radius: 5px;">
+                    Start Shopping
+                </a>
+            </div>
+        `;
+        return;
+    }
+    
+    // Sort orders by date (newest first)
+    userOrders.sort((a, b) => new Date(b.date || b.orderDate) - new Date(a.date || a.orderDate));
+    
+    let html = '';
+    userOrders.forEach((order, index) => {
+        const orderDate = order.date ? new Date(order.date) : 
+                         order.orderDate ? new Date(order.orderDate) : new Date();
+        const formattedDate = orderDate.toLocaleDateString('en-IN', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+        
+        const total = order.totalAmount || 
+                     (order.items ? calculateOrderTotal(order.items) : 0);
+        
+        // Count items
+        const itemCount = order.items ? order.items.reduce((sum, item) => sum + (item.quantity || 1), 0) : 0;
+        
+        // Status badge color
+        let statusColor = '#666';
+        if (order.status === 'Delivered') statusColor = '#4CAF50';
+        if (order.status === 'Shipped') statusColor = '#2196F3';
+        if (order.status === 'Cancelled') statusColor = '#f44336';
+        if (order.status === 'Processing') statusColor = '#FF9800';
+        
+        html += `
+            <div class="order-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <h3 style="margin-top: 0; color: #583922;">Order #${order.orderId}</h3>
+                        <p style="margin: 5px 0; color: #666;"><i class="fa fa-calendar"></i> ${formattedDate}</p>
+                    </div>
+                    <span style="background: ${statusColor}; color: white; padding: 5px 10px; border-radius: 20px; font-size: 14px;">
+                        ${order.status || 'Processing'}
+                    </span>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin: 15px 0;">
+                    <div>
+                        <p style="margin: 5px 0;"><i class="fa fa-cube"></i> ${itemCount} items</p>
+                        <p style="margin: 5px 0;"><i class="fa fa-credit-card"></i> ${order.paymentMethod || 'Online Payment'}</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="margin: 5px 0; font-size: 18px; font-weight: bold; color: #583922;">₹${total}</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="viewOrderDetails('${order.orderId}')" style="flex: 1; background: #583922; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer;">
+                        <i class="fa fa-eye"></i> View Details
+                    </button>
+                    <button onclick="trackOrder('${order.orderId}')" style="flex: 1; background: #f0f0f0; color: #333; border: 1px solid #ddd; padding: 10px; border-radius: 5px; cursor: pointer;">
+                        <i class="fa fa-map-marker"></i> Track Order
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+    
+    ordersList.innerHTML = html;
+}
+
+        function editPersonalInfo() {
+            const user = getCurrentUser();
+            
+            if (!user) return;
+            
+            const newName = prompt('Enter your full name:', user.name || '');
+            if (newName !== null) user.name = newName;
+            
+            const newPhone = prompt('Enter your phone number:', user.phone || '');
+            if (newPhone !== null) user.phone = newPhone;
+            
+            const newAddress = prompt('Enter your address:', user.address || '');
+            if (newAddress !== null) user.address = newAddress;
+            
+            // Save updated user data
+            localStorage.setItem('current_user', JSON.stringify(user));
+            
+            // Also update in users array if exists
+            const users = JSON.parse(localStorage.getItem('a2z_users')) || [];
+            const userIndex = users.findIndex(u => u.email === user.email);
+            if (userIndex !== -1) {
+                users[userIndex] = user;
+                localStorage.setItem('a2z_users', JSON.stringify(users));
+            }
+            
+            // Refresh display
+            loadUserData();
+            updateUserUI();
+            alert('Personal information updated successfully!');
+        }
+        
+        function addNewAddress() {
+            const user = getCurrentUser();
+            
+            if (!user) {
+                alert('Please login to add addresses');
+                return;
+            }
+            
+            const name = prompt('Enter name for this address (e.g., Home, Office):');
+            if (!name) return;
+            
+            const street = prompt('Enter street address:');
+            if (!street) return;
+            
+            const city = prompt('Enter city:');
+            if (!city) return;
+            
+            const state = prompt('Enter state:');
+            if (!state) return;
+            
+            const zip = prompt('Enter ZIP code:');
+            if (!zip) return;
+            
+            const phone = prompt('Enter phone number for this address:');
+            
+            const newAddress = {
+                name: name,
+                street: street,
+                city: city,
+                state: state,
+                zip: zip,
+                phone: phone || user.phone || ''
+            };
+            
+            // Initialize addresses array if needed
+            if (!user.addresses) user.addresses = [];
+            
+            // Add new address
+            user.addresses.push(newAddress);
+            
+            // Save updated user data
+            localStorage.setItem('current_user', JSON.stringify(user));
+            
+            // Also update in users array
+            const users = JSON.parse(localStorage.getItem('a2z_users')) || [];
+            const userIndex = users.findIndex(u => u.email === user.email);
+            if (userIndex !== -1) {
+                users[userIndex] = user;
+                localStorage.setItem('a2z_users', JSON.stringify(users));
+            }
+            
+            // Refresh addresses display
+            loadAddresses();
+            alert('Address added successfully!');
+        }
+        
+        function editAddress(index) {
+            const user = getCurrentUser();
+            
+            if (!user || !user.addresses || !user.addresses[index]) return;
+            
+            const address = user.addresses[index];
+            
+            const newName = prompt('Enter name for this address:', address.name || '');
+            if (newName !== null) address.name = newName;
+            
+            const newStreet = prompt('Enter street address:', address.street || '');
+            if (newStreet !== null) address.street = newStreet;
+            
+            const newCity = prompt('Enter city:', address.city || '');
+            if (newCity !== null) address.city = newCity;
+            
+            const newState = prompt('Enter state:', address.state || '');
+            if (newState !== null) address.state = newState;
+            
+            const newZip = prompt('Enter ZIP code:', address.zip || '');
+            if (newZip !== null) address.zip = newZip;
+            
+            const newPhone = prompt('Enter phone number:', address.phone || '');
+            if (newPhone !== null) address.phone = newPhone;
+            
+            // Save updated user data
+            localStorage.setItem('current_user', JSON.stringify(user));
+            
+            // Also update in users array
+            const users = JSON.parse(localStorage.getItem('a2z_users')) || [];
+            const userIndex = users.findIndex(u => u.email === user.email);
+            if (userIndex !== -1) {
+                users[userIndex] = user;
+                localStorage.setItem('a2z_users', JSON.stringify(users));
+            }
+            
+            // Refresh addresses display
+            loadAddresses();
+            alert('Address updated successfully!');
+        }
+        
+        function deleteAddress(index) {
+            if (!confirm('Are you sure you want to delete this address?')) return;
+            
+            const user = getCurrentUser();
+            
+            if (!user || !user.addresses) return;
+            
+            user.addresses.splice(index, 1);
+            
+            // Save updated user data
+            localStorage.setItem('current_user', JSON.stringify(user));
+            
+            // Also update in users array
+            const users = JSON.parse(localStorage.getItem('a2z_users')) || [];
+            const userIndex = users.findIndex(u => u.email === user.email);
+            if (userIndex !== -1) {
+                users[userIndex] = user;
+                localStorage.setItem('a2z_users', JSON.stringify(users));
+            }
+            
+            // Refresh addresses display
+            loadAddresses();
+            alert('Address deleted successfully!');
+        }
+        
+        function viewOrderDetails(orderId) {
+    const user = getCurrentUser();
+    if (!user) return;
+    
+    const userOrdersData = JSON.parse(localStorage.getItem('user_orders')) || {};
+    const userOrders = userOrdersData[user.email] || [];
+    const order = userOrders.find(o => o.orderId === orderId);
+    
+    if (!order) {
+        // Try alternative lookup
+        const allOrders = JSON.parse(localStorage.getItem('a2z_orders')) || [];
+        const altOrder = allOrders.find(o => o.orderId === orderId && 
+            (o.email === user.email || o.userEmail === user.email));
+        if (!altOrder) {
+            alert('Order not found!');
+            return;
+        }
+        displayOrderModal(altOrder);
+        return;
+    }
+    
+    displayOrderModal(order);
+}
+
+      
+        
+        // Authentication functions
+       // In profile.html, update the getCart function:
+function getCart() {
+    const user = getCurrentUser();
+    
+    if (user && user.email) {
+        // User is logged in - get user-specific cart
+        const userCarts = JSON.parse(localStorage.getItem('user_carts')) || {};
+        return userCarts[user.email] || [];
+    } else {
+        // Guest user - get guest cart
+        return JSON.parse(localStorage.getItem('guest_cart')) || [];
+    }
+}
+
+// Update the login function to migrate cart:
+function loginUser(event) {
+    if (event) event.preventDefault();
+    
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    const users = JSON.parse(localStorage.getItem('a2z_users')) || [];
+    const user = users.find(u => u.email === email && u.password === password);
+    
+    if (user) {
+        // Login successful
+        localStorage.setItem('current_user', JSON.stringify(user));
+        
+        // Migrate guest cart to user cart
+        const guestCart = JSON.parse(localStorage.getItem('guest_cart')) || [];
+        if (guestCart.length > 0) {
+            const userCarts = JSON.parse(localStorage.getItem('user_carts')) || {};
+            const userCart = userCarts[email] || [];
+            
+            // Merge guest cart into user cart
+            guestCart.forEach(guestItem => {
+                const existingIndex = userCart.findIndex(userItem => userItem.id === guestItem.id);
+                
+                if (existingIndex !== -1) {
+                    userCart[existingIndex].qty = (userCart[existingIndex].qty || 1) + (guestItem.qty || 1);
+                } else {
+                    userCart.push(guestItem);
+                }
+            });
+            
+            userCarts[email] = userCart;
+            localStorage.setItem('user_carts', JSON.stringify(userCarts));
+            localStorage.removeItem('guest_cart');
+        }
+        
+        updateUserUI();
+        closeLoginModal();
+        alert('Login successful! Welcome back, ' + user.name + '!');
+        
+        // Refresh the page to load user data
+        window.location.reload();
+    } else {
+        alert('Invalid email or password. Please try again.');
+    }
+}
+        
+        function signupUser(event) {
+            if (event) event.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long!');
+                return;
+            }
+            
+            // Get existing users
+            const users = JSON.parse(localStorage.getItem('a2z_users')) || [];
+            
+            // Check if user already exists
+            if (users.some(u => u.email === email)) {
+                alert('An account with this email already exists!');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                name: name,
+                email: email,
+                phone: phone,
+                password: password,
+                createdAt: new Date().toISOString(),
+                addresses: []
+            };
+            
+            // Add to users array
+            users.push(newUser);
+            localStorage.setItem('a2z_users', JSON.stringify(users));
+            
+            // Set as current user
+            localStorage.setItem('current_user', JSON.stringify(newUser));
+            
+            // Update UI
+            updateUserUI();
+            closeSignupModal();
+            
+            alert('Account created successfully! Welcome to Aram Narpavi, ' + name + '!');
+            
+            // Refresh profile data if on profile page
+            if (window.location.pathname.includes('profile.html')) {
+                loadUserData();
+            }
+        }
+        
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            if (!isUserLoggedIn()) {
+                alert('Please login to view your profile');
+                window.location.href = 'main.html';
+                return;
+            }
+            
+            // Update UI
+            updateUserUI();
+            updateCartCount();
+            
+            // Load profile data
+            loadUserData();
+            loadAddresses();
+            loadOrders();
+            
+            // Setup event listeners
+            setupEventListeners();
+        });
+        
+        function setupEventListeners() {
+            // Cart functionality
+            document.getElementById('cartIcon').addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleCart();
+            });
+            
+            document.getElementById('closeCartBtn').addEventListener('click', toggleCart);
+            document.getElementById('cartOverlay').addEventListener('click', toggleCart);
+            document.getElementById('checkoutBtn').addEventListener('click', checkout);
+            
+            // User dropdown
+            document.getElementById('userIcon').addEventListener('click', function(e) {
+                e.preventDefault();
+                toggleUserDropdown();
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                const dropdown = document.getElementById('userDropdown');
+                const userIcon = document.getElementById('userIcon');
+                
+                if (dropdown && userIcon) {
+                    if (!dropdown.contains(e.target) && !userIcon.contains(e.target)) {
+                        dropdown.classList.remove('show');
+                    }
+                }
+            });
+            
+            // Profile navigation
+            document.querySelectorAll('.profile-nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    showSection(sectionId);
+                });
+            });
+            
+            // Profile buttons
+            document.getElementById('editPersonalBtn').addEventListener('click', editPersonalInfo);
+            document.getElementById('addAddressBtn').addEventListener('click', addNewAddress);
+            document.getElementById('refreshOrdersBtn').addEventListener('click', function() {
+                createTestOrder();
+            });
+            
+            // Logout button
+            document.getElementById('logoutBtn')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                logout();
+            });
+            
+            // Login/Signup buttons in dropdown
+            document.getElementById('loginBtn')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                showLoginModal();
+            });
+            
+            document.getElementById('signupBtn')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                showSignupModal();
+            });
+            
+            // Modal close buttons
+            document.getElementById('closeLoginModal').addEventListener('click', closeLoginModal);
+            document.getElementById('closeSignupModal').addEventListener('click', closeSignupModal);
+            
+            // Switch between login and signup modals
+            document.getElementById('showSignupFromLogin')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                closeLoginModal();
+                showSignupModal();
+            });
+            
+            document.getElementById('showLoginFromSignup')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                closeSignupModal();
+                showLoginModal();
+            });
+            
+            // Login form
+            document.getElementById('loginForm')?.addEventListener('submit', loginUser);
+            
+            // Signup form
+            document.getElementById('signupForm')?.addEventListener('submit', signupUser);
+            
+            // Password form
+            document.getElementById('passwordForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                const user = getCurrentUser();
+                
+                if (!user) {
+                    alert('Please login first');
+                    return;
+                }
+                
+                // Verify current password
+                if (currentPassword !== user.password) {
+                    alert('Current password is incorrect');
+                    return;
+                }
+                
+                // Check new password
+                if (newPassword !== confirmPassword) {
+                    alert('New passwords do not match');
+                    return;
+                }
+                
+                if (newPassword.length < 6) {
+                    alert('New password must be at least 6 characters long');
+                    return;
+                }
+                
+                // Update password
+                user.password = newPassword;
+                
+                // Save updated user
+                localStorage.setItem('current_user', JSON.stringify(user));
+                
+                // Also update in users array
+                const users = JSON.parse(localStorage.getItem('a2z_users')) || [];
+                const userIndex = users.findIndex(u => u.email === user.email);
+                if (userIndex !== -1) {
+                    users[userIndex] = user;
+                    localStorage.setItem('a2z_users', JSON.stringify(users));
+                }
+                
+                alert('Password updated successfully!');
+                document.getElementById('passwordForm').reset();
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(e) {
+                const loginModal = document.getElementById('loginModal');
+                const signupModal = document.getElementById('signupModal');
+                
+                if (e.target === loginModal) {
+                    closeLoginModal();
+                }
+                
+                if (e.target === signupModal) {
+                    closeSignupModal();
+                }
+            });
+        }
+        
+        // Make functions available globally
+        window.toggleCart = toggleCart;
+        window.toggleUserDropdown = toggleUserDropdown;
+        window.showSection = showSection;
+        window.editPersonalInfo = editPersonalInfo;
+        window.addNewAddress = addNewAddress;
+        window.editAddress = editAddress;
+        window.deleteAddress = deleteAddress;
+        window.viewOrderDetails = viewOrderDetails;
+        window.createTestOrder = createTestOrder;
+        window.logout = logout;
+        window.showLoginModal = showLoginModal;
+        window.showSignupModal = showSignupModal;
+        window.closeDropdown = closeDropdown;
+        window.checkout = checkout;
+    </script>
+</body>
+<script src="js/combined.js"></script>
+</html>

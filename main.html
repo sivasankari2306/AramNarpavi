@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Website</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="css/style.css" rel="stylesheet">
+  <!-- ==================== CSS Libraries Used ================== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css" integrity="sha512-yHknP1/AwR+yx26cB1y0cjvQUMvEa2PFzt1c9LlS4pRQ5NOTZFWbhBig+X9G9eYW/8m0/4OXNx8pxJ6z57x0dw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.css" integrity="sha512-6lLUdeQ5uheMFbWm3CP271l14RsX1xtx+J5x2yeIDkkiBpeVTNhTqijME7GgRKKi6hCqovwCoBTlRBEC20M8Mg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" integrity="sha512-c42qTSw/wPZ3/5LBzD+Bw5f7bSF2oxou6wEb+I/lqeaKV5FDIfMvvRp772y4jcJLKuGUOpbJMdg/BTl50fJYAw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  
+</head>
+<body>
+
+        <!-- ===================== Header Start =================== -->
+
+
+   <header>
+
+    <div class="nav">
+
+        <div class="logo-container">
+
+             <img src="img/aramnarpavi.jpg" alt=""> 
+            <label class="logo">Aram<span>Nar</span>pavi</label>
+
+        </div>
+          
+            <!-- <img src="img/aramnarpavi.jpg" alt=""> 
+            <label class="logo">Aram<span>Nar</span>pavi</label> -->
+        
+        <ul>
+
+            <li><a href="main.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="product.html">Products</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            
+            <!-- Profile Link (visible when logged in) -->
+            <li id="profileLink" style="display: none;">
+                <a href="profile.html"><i class="fa fa-user"></i> Profile</a>
+            </li>
+
+            <!-- Cart Icon -->
+            <li>
+                <a href="#" id="cartIcon" onclick="handleCartClick(event)">
+                    <i class="fa fa-shopping-cart"></i>
+                    <span id="cartCount" class="cart-badge" style="display: none;">0</span>
+                </a>
+            </li>
+
+            <!-- User Icon -->
+            <li>
+                <a href="#" id="userIcon" onclick="toggleUserDropdown(event)">
+                    <i class="fa fa-user"></i>
+                    <span id="userStatus" style="font-size: 12px;">Guest</span>
+                </a>
+                
+                <!-- User Dropdown -->
+                <div id="userDropdown" class="user-dropdown">
+                    <div id="userInfo" style="display: none;">
+                        <p>Welcome, <span id="userName"></span></p>
+                        <hr>
+                        <a href="profile.html">My Profile</a>
+                        <a href="profile.html#orders">My Orders</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                    <div id="guestMenu">
+                        <a href="#" onclick="showLoginModal()">Login</a>
+                        <a href="#" onclick="showSignupModal()">Sign Up</a>
+                    </div>
+                </div>
+            </li>
+        </ul>
+            
+    </div>
+</header>   
+
+
+
+<!-- Add this modal for initial login suggestion -->
+<div id="welcomeModal" class="modal" style="display: none; z-index: 1001;">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeWelcomeModal()">&times;</span>
+        <h2>Welcome to Aram Narpavi! 🎉</h2>
+        <p>For a better shopping experience, we recommend you to:</p>
+        <ul>
+            <li>📦 Save your cart items for later</li>
+            <li>📋 Track your orders easily</li>
+            <li>💳 Save your shipping addresses</li>
+            <li>🎁 Get exclusive offers & discounts</li>
+        </ul>
+        <div class="modal-buttons" style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+            <button onclick="showSignupModal()" class="btn">Sign Up Now</button>
+            <button onclick="showLoginModal()" class="btn">Login</button>
+            <button onclick="continueAsGuest()" class="btn">Continue as Guest</button>
+        </div>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal" style="display: none; z-index: 1001;">
+    <div class="modal-content">
+        <span class="close" onclick="closeLoginModal()">&times;</span>
+        <h2>Login to Aram Narpavi</h2>
+        <form id="loginForm" onsubmit="loginUser(event)">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" required>
+                <small><a href="#" onclick="showForgotPassword()">Forgot Password?</a></small>
+            </div>
+            <button type="submit" class="btn-primary">Login</button>
+            <p>Don't have an account? <a href="#" onclick="showSignupModal()">Sign Up</a></p>
+        </form>
+    </div>
+</div>
+
+<!-- Signup Modal -->
+<div id="signupModal" class="modal" style="display: none; z-index: 1001;">
+    <div class="modal-content">
+        <span class="close" onclick="closeSignupModal()">&times;</span>
+        <h2>Create Your Account</h2>
+        <form id="signupForm" onsubmit="signupUser(event)">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="signupName" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="signupEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="signupPhone" pattern="[0-9]{10}" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="signupPassword" minlength="6" required>
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="signupConfirmPassword" required>
+            </div>
+            <button type="submit" class="btn-primary">Create Account</button>
+            <p>Already have an account? <a href="#" onclick="showLoginModal()">Login</a></p>
+        </form>
+    </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div id="forgotPasswordModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeForgotPasswordModal()">&times;</span>
+        <h2>Reset Password</h2>
+        <form id="forgotPasswordForm">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="forgotEmail" required>
+            </div>
+            <button type="submit" class="btn-primary">Send Reset Link</button>
+            <p>Remember your password? <a href="#" onclick="showLoginModal()">Login</a></p>
+        </form>
+    </div>
+</div>
+
+            <!-- ===================== Header End =================== -->
+
+            <!-- ===================== Image Slider Start =================== -->
+ <section class="image-slider">
+  <div class="captions">
+      <h1 class="wow animate__animated animate__fadeInUp" data-wow-delay=".3s">Taste the Goodness! Love Nuts</h1>
+      <p class="wow animate__animated animate__fadeInUp" data-wow-delay=".8s">Healthy eats for a Healthy life!<br> Your health is our wealth!</p>
+      <div class="button wow animate__animated animate__fadeInUp" data-wow-delay="1s">
+          <a href="product.html"><button type="button" class="btn-1">Products</button></a>
+          <a href="service.html"><button type="button" class="btn-2">Services</button></a>
+      </div>
+  </div>
+  
+  <div class="myslider">
+      <img src="img/handmade-soap-4926841_1280.jpg" width="100%">
+      <img src="img/white-soap-bar-on-wooden-stand-with-flowers-and-stones-photo.jpeg" width="90%">
+      <img src="img/creamy-bar-soap-on-wooden-coaster-books-plants-in-background-photo.jpeg" width="90%">
+  </div>
+</section>
+
+          <!-- ===================== Image Slider End =================== -->
+
+
+
+           <!-- ===================== About Section Start =================== -->
+
+   <section class="about">
+    <div class="p-container">
+        <div class="p-header wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+            <h1>About Us</h1>
+        </div>
+    </div>
+        <div class="main-content">
+            <div class="column">
+                <div class="col1">
+                    <img src="img/istockphoto-682257672-612x612.jpg" alt="" class="wow animate__animated animate__fadeInLeft" data-wow-delay=".3s">
+                </div>
+                <div class="col1 about wow animate__animated animate__fadeInRight" data-wow-delay=".3s">
+                    <h1>Best Organic DryFruits And Nuts</h1>
+                    <p>We are passionate about bringing the finest quality nuts and dried fruits to your table. 
+                       Our journey began with a simple idea to provide a healthy, delicious, 
+                       and convenient way to enjoy nature's bounty.</p>
+                    <p>Quality is at the heart of everything we do.
+                       We source our nuts and dried fruits from the most reputable growers around the world, selecting only the finest produce. 
+                       Each batch is rigorously tested to ensure it meets our strict quality standards.</p> 
+                </div>
+            </div>
+        </div>
+   </section>
+    <!-- ===================== About Section End =================== -->
+
+
+    <!-- ===================== Product Section start =================== -->
+
+<section class="products">
+    <div class="p-container">
+        <div class="p-header wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+            <h1>Our Products</h1>
+            <p>Discover our premium range of natural products for your health and wellness</p>
+        </div>
+    </div>
+    
+    <!-- Category Navigation -->
+    <div class="category-nav wow animate__animated animate__fadeInUp" data-wow-delay=".2s">
+        <button class="category-btn active" data-category="soap">Handmade Soaps</button>
+        <button class="category-btn" data-category="asafoetida">Asafoetida (Hing)</button>
+        <button class="category-btn" data-category="health-mix">Health Mixes</button>
+        <button class="category-btn" data-category="medicinal-oil">Medicinal Oils & Balms</button>
+    </div>
+    
+    <!-- Soap Products (Category 1) -->
+    <div id="soap-products" class="product-category active">
+        <div class="p-container">
+            <div class="category-header wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                <h2>Handmade Soaps</h2>
+                <p>Natural, chemical-free soaps for healthy skin</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="container-inner">
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                    <div class="product" data-id="s1" data-name="Neem & Turmeric Soap" data-price="149">
+                        <img src="img/soap-1.jpg" alt="Neem & Turmeric Soap">
+                        <h2>Neem & Turmeric Soap</h2>
+                        <p>₹149</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
+                    <div class="product" data-id="s2" data-name="Sandalwood Soap" data-price="199">
+                        <img src="img/soap-2.jpg" alt="Sandalwood Soap">
+                        <h2>Sandalwood Soap</h2>
+                        <p>₹199</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
+                    <div class="product" data-id="s3" data-name="Aloe Vera Soap" data-price="129">
+                        <img src="img/soap-3.jpg" alt="Aloe Vera Soap">
+                        <h2>Aloe Vera Soap</h2>
+                        <p>₹129</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".7s">
+                    <div class="product" data-id="s4" data-name="Herbal Medicated Soap" data-price="179">
+                        <img src="img/soap-4.jpg" alt="Herbal Medicated Soap">
+                        <h2>Herbal Medicated Soap</h2>
+                        <p>₹179</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Asafoetida Products (Category 2) -->
+    <div id="asafoetida-products" class="product-category">
+        <div class="p-container">
+            <div class="category-header wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                <h2>Asafoetida (Hing)</h2>
+                <p>Pure and authentic hing for culinary and medicinal use</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="container-inner">
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                    <div class="product" data-id="a1" data-name="Pure Hing Powder" data-price="299">
+                        <img src="img/asafoetida-1.png" alt="Pure Hing Powder">
+                        <h2>Pure Hing Powder</h2>
+                        <p>₹299</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
+                    <div class="product" data-id="a2" data-name="Hing Compounded" data-price="159">
+                        <img src="img/asafoetida-2.jpg" alt="Hing Compounded">
+                        <h2>Hing Compounded</h2>
+                        <p>₹159</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
+                    <div class="product" data-id="a3" data-name="Hing Tablets" data-price="349">
+                        <img src="img/asafoetida-3.jpg" alt="Hing Tablets">
+                        <h2>Hing Tablets</h2>
+                        <p>₹349</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".7s">
+                    <div class="product" data-id="a4" data-name="Organic Hing" data-price="399">
+                        <img src="img/asafoetida-4.jpg" alt="Organic Hing">
+                        <h2>Organic Hing</h2>
+                        <p>₹399</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Health Mix Products (Category 3) -->
+    <div id="health-mix-products" class="product-category">
+        <div class="p-container">
+            <div class="category-header wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                <h2>Health Mixes</h2>
+                <p>Nutritious mixes for daily wellness</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="container-inner">
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                    <div class="product" data-id="h1" data-name="Protein Health Mix" data-price="249">
+                        <img src="img/health-mix-1.jpeg" alt="Protein Health Mix">
+                        <h2>Protein Health Mix</h2>
+                        <p>₹249</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
+                    <div class="product" data-id="h2" data-name="Immunity Booster Mix" data-price="299">
+                        <img src="img/health-mix-2.jpg" alt="Immunity Booster Mix">
+                        <h2>Immunity Booster Mix</h2>
+                        <p>₹299</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
+                    <div class="product" data-id="h3" data-name="Digestive Health Mix" data-price="229">
+                        <img src="img/health-mix-3.jpg" alt="Digestive Health Mix">
+                        <h2>Digestive Health Mix</h2>
+                        <p>₹229</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".7s">
+                    <div class="product" data-id="h4" data-name="Energy Booster Mix" data-price="279">
+                        <img src="img/health-mix-4.jpg" alt="Energy Booster Mix">
+                        <h2>Energy Booster Mix</h2>
+                        <p>₹279</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Medicinal Oil & Balm Products (Category 4) -->
+    <div id="medicinal-oil-products" class="product-category">
+        <div class="p-container">
+            <div class="category-header wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                <h2>Medicinal Oils & Balms</h2>
+                <p>Ayurvedic oils and balms for therapeutic use</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="container-inner">
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                    <div class="product" data-id="m1" data-name="Pain Relief Oil" data-price="199">
+                        <img src="img/oil-1.png" alt="Pain Relief Oil">
+                        <h2>Pain Relief Oil</h2>
+                        <p>₹199</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
+                    <div class="product" data-id="m2" data-name="Headache Relief Balm" data-price="129">
+                        <img src="img/oil-2.jpg" alt="Headache Relief Balm">
+                        <h2>Headache Relief Balm</h2>
+                        <p>₹129</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
+                    <div class="product" data-id="m3" data-name="Chest Rub Balm" data-price="149">
+                        <img src="img/oil-3.png" alt="Chest Rub Balm">
+                        <h2>Chest Rub Balm</h2>
+                        <p>₹149</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="box pbox wow animate__animated animate__fadeInUp" data-wow-delay=".7s">
+                    <div class="product" data-id="m4" data-name="Muscle Relax Oil" data-price="229">
+                        <img src="img/oil-4.png" alt="Muscle Relax Oil">
+                        <h2>Muscle Relax Oil</h2>
+                        <p>₹229</p>
+                        
+                        <div class="qty-selector" style="margin-bottom: 10px;">
+                            <button onclick="changeQty(this, -1)" style="width: 30px; border-radius: 5px; cursor: pointer;">-</button>
+                            <input type="number" value="1" readonly style="width: 40px; text-align: center; border: 1px solid #ccc; margin: 0 5px;">
+                            <button onclick="changeQty(this, 1)" style="width: 30px; border-radius: 5px; cursor: pointer;">+</button>
+                        </div>
+
+                        <button class="shop-btn" onclick="buyNow(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">Shop Now</button>
+                        <button class="add-to-cart-btn" onclick="addProductToCart(this)" style="font-size: 14px; font-weight: 500; background: #da8b03; border: 1px solid white; color: white; width: 105px; height: 30px; border-radius: 50px; cursor: pointer;">
+                            <i class="fa fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== Product Section End =================== -->
+
+
+  <section class="services">
+    <div class="h-container">
+        <div class="header wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+            <h1>Our Best Services</h1>
+                <p>We aim to offer a comprehensive and delightful experience for all our customers. 
+                    In addition to providing the finest quality nuts and dried fruits, 
+                    we offer a variety of services designed to meet your needs and exceed your expectations</p>
+        </div>
+    </div>
+    <div class="container">
+        <div class="container-inner">
+            <div class="box wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                <div class="b-content">
+                    <img src="img/icon-1.png" alt="">
+                    <p>Choose your perfect blend with our custom nut mixing service. 
+                       Select from a wide variety of nuts, seeds, dried fruits, and more 
+                       to craft a personalized mix that suits your taste and dietary preferences. </p>              
+                </div>
+            </div>
+
+            <div class="box wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
+                <div class="b-content">
+                    <img src="img/icon-2.png" alt="">
+                    <p>Whether you're planning a big event, running a business, or simply want to stock up, 
+                       we offer competitive pricing on bulk orders and wholesale purchases.
+                       Our flexible options ensure you get the quantity you need at a price that fits your budget.</p>
+                </div>
+            </div>
+
+            <div class="box wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
+                <div class="b-content">
+                    <img src="img/icon-3.png" alt="">
+                    <p>Make a lasting impression with our premium corporate gift packages. 
+                       Perfect for client appreciation, employee rewards, and corporate events, 
+                       our elegantly packaged nuts and dried fruits are a healthy and sophisticated choice.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="container">
+        <div class="container-inner">
+            <div class="box wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                <div class="b-content">
+                    <img src="img/icon-4.png" alt="">
+                    <p>We understand the importance of timely delivery, which is why we offer 
+                        fast and reliable shipping options. Whether you need a last-minute gift 
+                        or restocking your pantry, our efficient delivery service ensures your order arrives fresh and on time.</p>
+                </div>
+            </div>
+
+            <div class="box wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
+                <div class="b-content">
+                    <img src="img/icon-5.png" alt="">
+                    <p>Enjoy the convenience of our subscription boxes, delivering a curated selection of nuts
+                       and dried fruits straight to your door each month. With different themes and varieties each month, 
+                       our subscription service is a great way to explore new flavors and keep your pantry with healthy snacks.</p>
+                </div>
+            </div>
+
+            <div class="box wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
+                <div class="b-content">
+                    <img src="img/icon-6.png" alt="">
+                    <p>Discover new and exciting ways to use nuts and dried fruits in your cooking with
+                       our extensive collection of recipes and tips. From healthy snacks and breakfast ideas 
+                       to gourmet dishes and desserts, we provide inspiration and guidance to elevate your culinary creations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== Service Section End =================== -->
+
+<!-- ===================== Visit us page start =================== -->
+
+<section class="visit-us">
+    <div class="container">
+        <div class="container-inner">
+            <div class="box wow animate__animated animate__fadeIn" data-wow-delay=".2s">
+                <h1>Visit Our Store</h1>
+                <p> Our shop is a heaven for health enthusiasts, food lovers, and 
+                    anyone looking to enjoy the finest quality nuts and dried fruits. </p>
+            </div>
+            <div class="box visit wow animate__animated animate__fadeIn" data-wow-delay=".2s">
+                <img src="img/shop.jpg" alt="">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== Visit us page end ====================== -->
+
+<!-- ===================== Customer Review Section start =================== -->
+
+<section class="customer">
+    <div class="p-container">
+        <div class="p-header wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+            <h1>Customer Review</h1>
+            <p> Our Customers are at the heart of everything we do. We take great pride in offering the highest quality products
+                and exceptional service. Here's what some of our satisfied customers have to say about their experiences with us.</p>
+        </div>
+    </div>
+    <div class="container">
+        <div class="container-inner">
+            <div class="owl-carousel owl-theme wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                <div class="box item">
+                    <div class="item-content">
+                        <i class="fa fa-quote-left fa-2x"></i>
+                        <p>"I absolutely love A2Z Nuts! The quality of the nuts and dried fruits is highly great.
+                            Every time I visit, I'm greeted with friendly smiles and offered samples to try. 
+                            The custom mix station is my favorite! I can create my perfect blend every time. Highly recommend!"</p>
+
+                            <div class="photo">
+                                <div class="img">
+                                    <img src="img/customer-1.jpg" alt="">
+                                </div>
+                                <div class="photo-content">
+                                    <h2>Asifa Begum</h2>
+                                    <span>Beautician</span>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="box item">
+                    <div class="item-content">
+                        <i class="fa fa-quote-left fa-2x"></i>
+                        <p>"A2Z has become my go-to shop for healthy snacks. The variety is incredible, and I always
+                            find something new to try. I appreciate their eco-friendly packaging and the option to
+                             bring my own containers. Keep up the great work!"</p>
+
+                            <div class="photo">
+                                <div class="img">
+                                    <img src="img/customer-2.jpg" alt="">
+                                </div>
+                                <div class="photo-content">
+                                    <h2>Arun</h2>
+                                    <span>Manager TVS</span>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="box item">
+                    <div class="item-content">
+                        <i class="fa fa-quote-left fa-2x"></i>
+                        <p>"I ordered a gift package from A2Z Nuts for our office, and it was a huge hit! 
+                            The packaging was beautiful, and the nuts were fresh and delicious. The staff was incredibly helpful in 
+                            customizing the gift to fit our needs. We'll definitely be ordering again for our next event."</p>
+
+                            <div class="photo">
+                                <div class="img">
+                                    <img src="img/customer-3.jpg" alt="">
+                                </div>
+                                <div class="photo-content">
+                                    <h2>Prakash</h2>
+                                    <span>IT Employee</span>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="box item">
+                    <div class="item-content">
+                        <i class="fa fa-quote-left fa-2x"></i>
+                        <p>"Shopping at A2Z Nutsis always a pleasant experience. I love the nutritional 
+                            information they provide—it helps me make informed choices for my diet.
+                             Plus, their subscription box is a fantastic way to discover new flavors every month.</p>
+
+                            <div class="photo">
+                                <div class="img">
+                                    <img src="img/customer-4.jpg" alt="">
+                                </div>
+                                <div class="photo-content">
+                                    <h2>Geetha</h2>
+                                    <span>Professor</span>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <div class="btns wow animate__animated animate__fadeInUp" data-wow-delay=".4s">
+        <div class="customNextBtn"><i class="fa fa-chevron-right"></i></div>
+        <div class="customPreviousBtn"><i class="fa fa-chevron-left"></i></div>
+    </div>
+</section>
+
+<!-- ===================== Customer Review Section End =================== -->
+
+<!-- ===================== Blog Section Start =================== -->
+
+<section class="blog">
+    <div class="p-container">
+        <div class="p-header wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+            <h1>Exclusive Blogs</h1>
+            <p> Our insightful and engaging blog posts from A2Z Nuts!</p>
+        </div>
+    </div>
+    <div class="container">
+        <div class="container-inner">
+            <div class="box wow animate__animated animate__fadeInUp" data-wow-delay=".1s">
+                <div class="">
+                    <img src="img/blog-1.jpg" alt="" style="width: 353px; height: 200px;">
+                    <h2>
+                        <a href="#">Swapping Office Pantry Snacks with Nuts for
+                            Healthier Choices in T.Nagar
+                        </a>
+                    </h2>
+                    <div class="muted">
+                        <i class="fa fa-user"></i> <span>Admin</span>
+                        <i class="fa fa-calendar"></i> <span>01-Jan-2022</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box wow animate__animated animate__fadeInUp" data-wow-delay=".3s">
+                <div class="">
+                    <img src="img/blog-2.jpg" alt="" style="width: 353px; height: 200px;">
+                    <h2>
+                        <a href="#">Visiting the Nuts cultivating farm - 
+                            Cashew Nut farm in Theni
+                        </a>
+                    </h2>
+                    <div class="muted">
+                        <i class="fa fa-user"></i> <span>Admin</span>
+                        <i class="fa fa-calendar"></i> <span>21-Oct-2022</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box wow animate__animated animate__fadeInUp" data-wow-delay=".5s">
+                <div class="">
+                    <img src="img/blog-3.jpg" alt="" style="width: 353px; height: 200px;">
+                    <h2>
+                        <a href="#">Recipe ideas provided for a Bakery shop
+                            located in Kodaikannal
+                        </a>
+                    </h2>
+                    <div class="muted">
+                        <i class="fa fa-user"></i> <span>Admin</span>
+                        <i class="fa fa-calendar"></i> <span>10-Apr-2023</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== Blog Section End =================== -->
+
+<!-- ===================== Contact Us Start =================== -->
+
+<section class="contact-us">
+
+    <div class="c-container">
+        <div class="wow animate__animated animate__fadeInUp"  data-wow-delay=".3s">
+             <center>
+                  <div class="main">
+                       <h1>Contact Us</h1><br>
+                       <p>For any queries Contact Us</p>
+                 </div>
+             </center>
+             </div>
+    </div>               
+    
+    <div class="c-container">
+         <div class="wow animate__animated animate__fadeInLeft"  data-wow-delay=".3s">
+               <div class="page-1">
+
+                    <section>
+                          <i class="fa fa-map-marker fa-3x" aria-hidden="true"></i>
+                          <h2>Address</h2>
+                          <p>No 11 Ganga Nagar 1st street, 
+                             Annanagar,
+                             Chennai </p>
+                    </section>
+
+                     <section>
+                           <i class="fa fa-phone fa-3x" aria-hidden="true"></i>
+                           <h2>Phone</h2>
+                           <p>+91 9876543210</p>
+                     </section>
+
+                  <section>
+                      <i class="fa fa-envelope fa-3x" aria-hidden="true"></i>
+                      <h2>E-mail</h2>
+                      <p>a2znuts0511@gmail.com</p>
+                  </section>
+
+                  <section>
+                      <i class="fa fa-instagram fa-3x" aria-hidden="true"></i>
+                      <h2>Instagram</h2>
+                      <p>a2z_2021</p>
+                  </section>
+
+                  <section>
+                      <i class="fa fa-facebook fa-3x" aria-hidden="true"></i>
+                      <h2>Facebook</h2>
+                      <p>A2Z Nuts</p>
+                  </section> 
+               </div>
+        </div>
+
+        <div class="wow animate__animated animate__fadeInRight"  data-wow-delay=".3s">
+              <form>
+                  <div class="contact-form">
+                       <span>Name</span>
+                       <input type="text" required>
+                       <br><br><br><br>
+                       <span>E-mail</span>
+                       <input type="email" required>
+                       <br><br><br><br>
+                       <span>Your Message</span>
+                       <textarea name="text"></textarea>
+                       <br><br><br><br>
+                      <center><input type="submit" name="submit"></center>
+                  </div>
+              </form>
+        </div>
+
+    </div> 
+
+</section>
+
+<!-- ===================== Contact Us End ================= -->
+
+<!-- ===================== Footer Start =================== -->
+
+<section class="footer wow animate__animated animate__fadeIn" data-wow-delay=".2s" style="background-image: url(img/bg-icon.png);">
+    <div class="container">
+        <div class="container-inner">
+            <div class="box">
+                <label for="" class="logo">Aram<span>Nar</span>pavi</label>
+                <p>  Whether you're stocking up on your favorites,
+                     discovering new flavors, or looking for the perfect gift, we're here to provide an 
+                     exceptional shopping experience. We look forward to welcoming you soon!</p>
+            </div>
+            <div class="box">
+                <h1>Address</h1>
+                <div class="address">
+                    <i class="fa fa-location-arrow"></i> <a>123 Street, Anna Nagar, Chennai</a><br>
+                    <i class="fa fa-phone"></i> <a>+91 9876543210</a><br>
+                    <i class="fa fa-envelope"></i> <a>info@example.com</a>
+                </div>
+            </div>
+            <div class="box">
+                <h1>Quick Links</h1>
+                <div class="links">
+                    <a href="about.html"><i class="fa fa-chevron-right"></i> About Us</a>
+                    <a href="contact.html"><i class="fa fa-chevron-right"></i> Contact Us</a>
+                    <a href="product.html"><i class="fa fa-chevron-right"></i> Our Products</a>
+                    <a href="service.html"><i class="fa fa-chevron-right"></i> Our Services</a>
+                </div>
+            </div>
+            <div class="box">
+                <h1>Follow Us</h1>
+                <div class="follow">
+                    <i class="fa fa-instagram"></i>
+                    <i class="fa fa-facebook"></i>
+                    <i class="fa fa-whatsapp"></i><br>
+                    <button type="submit" class="signup">SignUp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright">
+        <a href="#" class="sitename">
+            <i class="fa fa-copyright"></i>
+            Aram Narpavi, <span>All Rights Reserved.</span>
+        </a>
+    </div>
+</section>
+
+<!-- ===================== Footer End =================== -->
+
+
+    <!-- ============ Js Libraries Used =============== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.2/jquery.min.js" integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js" integrity="sha512-XtmMtDEcNz2j7ekrtHvOVR4iwwaD6o/FUJe6+Zq+HgcCsk3kj4uSQQR8weQ2QVj1o0Pk6PwYLohm206ZzNfubg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js" integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js" integrity="sha512-Eak/29OTpb36LLo2r47IpVzPBLXnAMPAVypbSZiZ4Qkf8p/7S/XRG5xp7OKWPPYfJT6metI+IORkR5G8F900+g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/combined.js"></script>
+    
+       <!-- ============= js end ===================== -->
+    <script type="text/javascript">
+        // Initialize sliders and animations
+        $(document).ready(function(){
+            // Initialize image slider
+            $('.myslider').slick({
+                infinite: true,
+                speed: 1000,
+                slidesToShow: 1,
+                autoplay: true,
+                autoplaySpeed: 4000,
+                adaptiveHeight: false,
+                fade: true,
+                cssEase: 'linear',
+            });
+
+            // Initialize testimonial carousel
+            var owl = $('.owl-carousel').owlCarousel({
+                loop: true,
+                margin: 22,
+                nav: false,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 500,
+                dots: false,
+                responsive: {
+                    0: { items: 1 },
+                    760: { items: 2 },
+                    1100: { items: 3 }
+                }
+            });
+
+            // Custom navigation buttons for carousel
+            $('.customNextBtn').click(function() {
+                owl.trigger('next.owl.carousel');
+            });
+            
+            $('.customPreviousBtn').click(function() {
+                owl.trigger('prev.owl.carousel');
+            });
+
+            // Initialize wow.js for animations
+            new WOW().init();
+            
+            // Initialize user UI and cart
+            initializePage();
+        });
+
+        // ============ USER-SPECIFIC CART FUNCTIONS ============
+        // Get current user from localStorage
+        function getCurrentUser() {
+            const currentUser = localStorage.getItem('current_user');
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            const user = localStorage.getItem('user');
+            
+            if (currentUser) return JSON.parse(currentUser);
+            if (loggedInUser) return JSON.parse(loggedInUser);
+            if (user) return JSON.parse(user);
+            return null;
+        }
+
+        // Get cart for current user - FIXED VERSION
+        function getUserCart() {
+            const user = getCurrentUser();
+            
+            if (user && user.email) {
+                // User is logged in - get user-specific cart
+                const userCarts = JSON.parse(localStorage.getItem('user_carts')) || {};
+                return userCarts[user.email] || [];
+            } else {
+                // Guest user - get guest-specific cart
+                const guestCart = JSON.parse(localStorage.getItem('guest_cart')) || [];
+                return guestCart;
+            }
+        }
+
+        // Save cart for current user - FIXED VERSION
+        function saveUserCart(cart) {
+            const user = getCurrentUser();
+            
+            if (user && user.email) {
+                // Save to user-specific cart
+                const userCarts = JSON.parse(localStorage.getItem('user_carts')) || {};
+                userCarts[user.email] = cart;
+                localStorage.setItem('user_carts', JSON.stringify(userCarts));
+                
+                // Clear guest cart when user is logged in
+                localStorage.removeItem('guest_cart');
+            } else {
+                // Save to guest cart
+                localStorage.setItem('guest_cart', JSON.stringify(cart));
+            }
+            
+            // Update cart count display
+            updateCartCount();
+        }
+
+        // Migrate guest cart to user cart when user logs in
+        function migrateGuestCartToUser(userEmail) {
+            const guestCart = JSON.parse(localStorage.getItem('guest_cart')) || [];
+            const userCarts = JSON.parse(localStorage.getItem('user_carts')) || {};
+            
+            if (guestCart.length > 0) {
+                // If user already has a cart, merge them
+                const userCart = userCarts[userEmail] || [];
+                
+                // Merge items from guest cart to user cart
+                guestCart.forEach(guestItem => {
+                    const existingItemIndex = userCart.findIndex(userItem => userItem.id === guestItem.id);
+                    
+                    if (existingItemIndex !== -1) {
+                        // Update quantity if item exists
+                        userCart[existingItemIndex].qty = (userCart[existingItemIndex].qty || 1) + (guestItem.qty || 1);
+                    } else {
+                        // Add new item
+                        userCart.push(guestItem);
+                    }
+                });
+                
+                // Save merged cart
+                userCarts[userEmail] = userCart;
+                localStorage.setItem('user_carts', JSON.stringify(userCarts));
+                
+                // Clear guest cart
+                localStorage.removeItem('guest_cart');
+                
+                console.log("Migrated guest cart to user cart for:", userEmail);
+                return userCart;
+            }
+            
+            return userCarts[userEmail] || [];
+        }
+
+        // ============ CART OPERATIONS ============
+        // Add to cart function
+        function addToCart(product) {
+            console.log("Adding to cart for current user");
+            
+            const cart = getUserCart();
+            
+            // Check if product already exists in cart
+            const existingItemIndex = cart.findIndex(item => item.id === product.id);
+            
+            if (existingItemIndex !== -1) {
+                // Update quantity if item exists
+                cart[existingItemIndex].qty = (cart[existingItemIndex].qty || 1) + (product.qty || 1);
+            } else {
+                // Add new item
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    qty: product.qty || 1
+                });
+            }
+            
+            // Save cart using user-specific function
+            saveUserCart(cart);
+            
+            // Update cart count
+            updateCartCount();
+            
+            showCustomMessage(`${product.name} added to cart!`, 'success');
+            
+            console.log("Cart saved for user:", getCurrentUser()?.email || 'guest');
+            console.log("Current cart:", cart);
+            
+            return cart;
+        }
+
+        // Update cart count in header
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            if (!cartCount) return;
+            
+            const cart = getUserCart();
+            const totalItems = cart.reduce((sum, item) => sum + (item.qty || item.quantity || 0), 0);
+            
+            cartCount.textContent = totalItems;
+            cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+        }
+
+        // ============ AUTHENTICATION FUNCTIONS ============
+        // Login function with cart migration
+        function loginUser(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Get users from localStorage
+            const users = JSON.parse(localStorage.getItem('a2z_users')) || [];
+            
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Login successful
+                localStorage.setItem('current_user', JSON.stringify(user));
+                
+                // Migrate guest cart to user cart BEFORE updating UI
+                migrateGuestCartToUser(user.email);
+                
+                // Update UI
+                updateUserUI();
+                updateCartCount();
+                closeLoginModal();
+                
+                showCustomMessage('Login successful! Welcome back, ' + user.name + '!', 'success');
+                
+                // Refresh page after 1 second to ensure cart loads correctly
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+            } else {
+                alert('Invalid email or password. Please try again.');
+            }
+        }
+
+        // Signup function with cart initialization
+        function signupUser(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            // Validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long!');
+                return;
+            }
+            
+            // Get existing users
+            const users = JSON.parse(localStorage.getItem('a2z_users')) || [];
+            
+            // Check if user already exists
+            if (users.some(u => u.email === email)) {
+                alert('An account with this email already exists!');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                name: name,
+                email: email,
+                phone: phone,
+                password: password,
+                createdAt: new Date().toISOString(),
+                addresses: []
+            };
+            
+            // Add to users array
+            users.push(newUser);
+            localStorage.setItem('a2z_users', JSON.stringify(users));
+            
+            // Set as current user
+            localStorage.setItem('current_user', JSON.stringify(newUser));
+            
+            // Migrate guest cart to new user
+            migrateGuestCartToUser(email);
+            
+            // Update UI
+            updateUserUI();
+            updateCartCount();
+            closeSignupModal();
+            
+            showCustomMessage('Account created successfully! Welcome to Aram Narpavi, ' + name + '!', 'success');
+            
+            // Refresh page after 1 second
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        }
+
+        // Logout function
+        function logout() {
+            const user = getCurrentUser();
+            
+            if (user) {
+                // Save current cart to user's storage
+                const currentCart = getUserCart();
+                saveUserCart(currentCart);
+                
+                // Clear current user
+                localStorage.removeItem('current_user');
+                localStorage.removeItem('loggedInUser');
+                localStorage.removeItem('user');
+                
+                // Show logout message
+                showCustomMessage('Logged out successfully!', 'success');
+            }
+            
+            // Update UI
+            updateUserUI();
+            updateCartCount();
+            
+            // Close dropdown
+            const dropdown = document.getElementById('userDropdown');
+            if (dropdown) dropdown.classList.remove('show');
+            
+            // Redirect to home page after 1 second
+            setTimeout(() => {
+                window.location.href = 'main.html';
+            }, 1000);
+        }
+
+        // Update user UI based on login status
+        function updateUserUI() {
+            const user = getCurrentUser();
+            const userStatus = document.getElementById('userStatus');
+            const userInfo = document.getElementById('userInfo');
+            const guestMenu = document.getElementById('guestMenu');
+            const userName = document.getElementById('userName');
+            const profileLink = document.getElementById('profileLink');
+            
+            if (user) {
+                // User is logged in
+                if (userStatus) userStatus.textContent = user.name ? user.name.split(' ')[0] : user.email;
+                if (userInfo) userInfo.style.display = 'block';
+                if (guestMenu) guestMenu.style.display = 'none';
+                if (userName) userName.textContent = user.name ? user.name.split(' ')[0] : user.email;
+                if (profileLink) profileLink.style.display = 'block';
+                
+                // Update user icon to show active state
+                const userIcon = document.getElementById('userIcon');
+                if (userIcon) userIcon.classList.add('active');
+            } else {
+                // User is not logged in
+                if (userStatus) userStatus.textContent = 'Guest';
+                if (userInfo) userInfo.style.display = 'none';
+                if (guestMenu) guestMenu.style.display = 'block';
+                if (profileLink) profileLink.style.display = 'none';
+                
+                // Remove active state from user icon
+                const userIcon = document.getElementById('userIcon');
+                if (userIcon) userIcon.classList.remove('active');
+            }
+        }
+
+        // Initialize page functions
+        function initializePage() {
+            // Initialize user state
+            updateUserUI();
+            
+            // Initialize cart count
+            updateCartCount();
+            
+            // Show welcome modal for first-time visitors
+            setTimeout(() => {
+                if (!localStorage.getItem('welcomeShown')) {
+                    const welcomeModal = document.getElementById('welcomeModal');
+                    if (welcomeModal) {
+                        welcomeModal.style.display = 'flex';
+                        localStorage.setItem('welcomeShown', 'true');
+                    }
+                }
+            }, 1000);
+            
+            // Set up product category switching
+            setupProductCategories();
+        }
+
+        // ============ PRODUCT FUNCTIONS ============
+        // Global cart click handler
+        function handleCartClick(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            // Check if user is logged in
+            const user = getCurrentUser();
+            
+            if (!user) {
+                if (confirm('Please login to view your cart. Would you like to login now?')) {
+                    showLoginModal();
+                }
+                return;
+            }
+            
+            // Redirect to cart page
+            window.location.href = 'cart-page.html';
+        }
+
+        // User Dropdown Functions
+        function toggleUserDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            const dropdown = document.getElementById('userDropdown');
+            const userIcon = document.getElementById('userIcon');
+            
+            // Toggle dropdown
+            if (dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+                userIcon.classList.remove('active');
+            } else {
+                dropdown.classList.add('show');
+                userIcon.classList.add('active');
+            }
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const userIcon = document.getElementById('userIcon');
+            
+            if (dropdown && userIcon) {
+                if (!dropdown.contains(event.target) && !userIcon.contains(event.target)) {
+                    dropdown.classList.remove('show');
+                    userIcon.classList.remove('active');
+                }
+            }
+        });
+
+        // Product quantity function
+        function changeQty(btn, change) {
+            const input = btn.parentElement.querySelector('input');
+            let val = parseInt(input.value) + change;
+            if (val < 1) val = 1;
+            if (val > 10) val = 10; // Max 10 items
+            input.value = val;
+        }
+        
+        // Global add to cart function for inline onclick
+        function addProductToCart(btn) {
+            // Get product data
+            const product = btn.closest('.product');
+            const id = product.getAttribute('data-id');
+            const name = product.getAttribute('data-name');
+            const price = parseInt(product.getAttribute('data-price'));
+            const qty = parseInt(product.querySelector('input').value);
+            
+            // Add to cart using the local function
+            addToCart({
+                id: id,
+                name: name,
+                price: price,
+                qty: qty
+            });
+            
+            // Reset quantity to 1 after adding to cart
+            product.querySelector('input').value = 1;
+        }
+        
+        // Buy now function
+        function buyNow(btn) {
+            // Get product data
+            const product = btn.closest('.product');
+            const id = product.getAttribute('data-id');
+            const name = product.getAttribute('data-name');
+            const price = parseInt(product.getAttribute('data-price'));
+            const qty = parseInt(product.querySelector('input').value);
+            
+            // Check if user is logged in
+            const user = getCurrentUser();
+            
+            if (!user) {
+                if (confirm('You need to login to proceed. Would you like to login now?')) {
+                    showLoginModal();
+                }
+                return false;
+            }
+            
+            // Add to cart first
+            addToCart({
+                id: id,
+                name: name,
+                price: price,
+                qty: qty
+            });
+            
+            // Create checkout data with single item
+            const checkoutData = {
+                address: null,
+                orderItems: [{
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: qty,
+                    total: price * qty
+                }],
+                totalAmount: price * qty,
+                isSingleItemCheckout: true
+            };
+            
+            // Save checkout data
+            localStorage.setItem('checkoutData', JSON.stringify(checkoutData));
+            
+            // Redirect to address page
+            window.location.href = 'address.html';
+            
+            return true;
+        }
+        
+        // Product category switching
+        function setupProductCategories() {
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            const productCategories = document.querySelectorAll('.product-category');
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active button
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show selected category
+                    productCategories.forEach(cat => {
+                        cat.classList.remove('active');
+                        if (cat.id === category + '-products') {
+                            cat.classList.add('active');
+                        }
+                    });
+                });
+            });
+        }
+
+        // ============ MODAL FUNCTIONS ============
+        function closeWelcomeModal() {
+            document.getElementById('welcomeModal').style.display = 'none';
+        }
+
+        function showLoginModal() {
+            document.getElementById('welcomeModal').style.display = 'none';
+            document.getElementById('signupModal').style.display = 'none';
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function showSignupModal() {
+            document.getElementById('welcomeModal').style.display = 'none';
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('signupModal').style.display = 'flex';
+        }
+
+        function closeSignupModal() {
+            document.getElementById('signupModal').style.display = 'none';
+        }
+
+        function showForgotPassword() {
+            closeLoginModal();
+            document.getElementById('forgotPasswordModal').style.display = 'flex';
+        }
+
+        function closeForgotPasswordModal() {
+            document.getElementById('forgotPasswordModal').style.display = 'none';
+        }
+
+        function continueAsGuest() {
+            document.getElementById('welcomeModal').style.display = 'none';
+        }
+        
+        // Custom message function
+        function showCustomMessage(message, type = 'success') {
+            // Remove existing messages
+            const existingMessages = document.querySelectorAll('.custom-message');
+            existingMessages.forEach(msg => msg.remove());
+            
+            // Create message element
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `custom-message ${type}`;
+            messageDiv.textContent = message;
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 5px;
+                z-index: 99999;
+                font-weight: 500;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+                animation: slideInCustom 0.3s ease;
+                background: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
+                color: white;
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.style.animation = 'slideOutCustom 0.3s ease';
+                    setTimeout(() => messageDiv.remove(), 300);
+                }
+            }, 3000);
+        }
+        
+        // Add animation styles if not exists
+        if (!document.querySelector('#custom-message-animation')) {
+            const style = document.createElement('style');
+            style.id = 'custom-message-animation';
+            style.textContent = `
+                @keyframes slideInCustom {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOutCustom {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Initialize product categories
+        setupProductCategories();
+        
+        // Make functions available globally
+        window.handleCartClick = handleCartClick;
+        window.toggleUserDropdown = toggleUserDropdown;
+        window.closeWelcomeModal = closeWelcomeModal;
+        window.showLoginModal = showLoginModal;
+        window.closeLoginModal = closeLoginModal;
+        window.showSignupModal = showSignupModal;
+        window.closeSignupModal = closeSignupModal;
+        window.showForgotPassword = showForgotPassword;
+        window.closeForgotPasswordModal = closeForgotPasswordModal;
+        window.continueAsGuest = continueAsGuest;
+        window.changeQty = changeQty;
+        window.addProductToCart = addProductToCart;
+        window.buyNow = buyNow;
+        window.getCurrentUser = getCurrentUser;
+        window.getUserCart = getUserCart;
+        window.saveUserCart = saveUserCart;
+        window.addToCart = addToCart;
+        window.updateCartCount = updateCartCount;
+        window.updateUserUI = updateUserUI;
+        window.logout = logout;
+        window.showCustomMessage = showCustomMessage;
+        window.loginUser = loginUser;
+        window.signupUser = signupUser;
+        window.migrateGuestCartToUser = migrateGuestCartToUser;
+
+        // For compatibility with other pages
+        window.getCart = function() {
+            return getUserCart();
+        };
+        
+        window.saveCart = function(cart) {
+            saveUserCart(cart);
+        };
+
+    </script>
+
+</body>
+</html>

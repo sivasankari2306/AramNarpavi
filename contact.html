@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>A2Z Nuts - Website</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="css/style.css" rel="stylesheet">
+        <!-- ==================== CSS Libraries Used ================== -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css" integrity="sha512-yHknP1/AwR+yx26cB1y0cjvQUMvEa2PFzt1c9LlS4pRQ5NOTZFWbhBig+X9G9eYW/8m0/4OXNx8pxJ6z57x0dw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.css" integrity="sha512-6lLUdeQ5uheMFbWm3CP271l14RsX1xtx+J5x2yeIDkkiBpeVTNhTqijME7GgRKKi6hCqovwCoBTlRBEC20M8Mg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" integrity="sha512-c42qTSw/wPZ3/5LBzD+Bw5f7bSF2oxou6wEb+I/lqeaKV5FDIfMvvRp772y4jcJLKuGUOpbJMdg/BTl50fJYAw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+        <link rel="stylesheet" href="path/to/font-awesome/css/font-awesome.min.css">
+
+        <!-- ==================== End CSS Libraries Used ================== -->
+    </head>
+    <body>
+    <!-- ===================== Header Start =================== -->
+
+        <div class="nav">
+
+        <div class="logo-container">
+
+             <img src="img/aramnarpavi.jpg" alt=""> 
+            <label class="logo">Aram<span>Nar</span>pavi</label>
+
+        </div>
+          
+            <!-- <img src="img/aramnarpavi.jpg" alt=""> 
+            <label class="logo">Aram<span>Nar</span>pavi</label> -->
+        
+        <ul>
+
+            <li><a href="main.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="product.html">Products</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            
+            <!-- Profile Link (visible when logged in) -->
+            <li id="profileLink" style="display: none;">
+                <a href="profile.html"><i class="fa fa-user"></i> Profile</a>
+            </li>
+            
+            <li><a href="#">
+            <div class="search-container">
+                <i class="fa fa-search" id="searchIcon"></i>
+              </div></a></li> <input type="text" id="searchBar" placeholder="Search..." style="display: none;">
+              
+            <li><a href="#" id="cartIcon"><i class="fa fa-shopping-cart"></i></a>
+             <span id="cartCount" class="cart-badge" style="display: none;"></span></li>
+              <div id="cart" class="cart-sidebar" style="display: none;">
+                <div class="cart-header">
+                    <h2>Your Shopping Cart</h2>
+                    <button onclick="toggleCart()" class="close-cart">&times;</button>
+                </div>
+                <ul id="cartItems"></ul>
+                <div class="cart-footer">
+                    <h3 id="cartTotal">Total: ₹0</h3>
+                    <button onclick="checkout()" class="checkout-btn">Shop Now (Pay All)</button>
+                </div>
+              </div> 
+
+               <!-- User Icon -->
+            <li>
+                <a href="#" id="userIcon" onclick="toggleUserDropdown(event)">
+                    <i class="fa fa-user"></i>
+                    <span id="userStatus" style="font-size: 12px;">Guest</span>
+                </a>
+                
+                <!-- User Dropdown -->
+                <div id="userDropdown" class="user-dropdown">
+                    <div id="userInfo" style="display: none;">
+                        <p>Welcome, <span id="userName"></span></p>
+                        <hr>
+                        <a href="profile.html">My Profile</a>
+                        <a href="profile.html#orders">My Orders</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                    <div id="guestMenu">
+                        <a href="#" onclick="showLoginModal()">Login</a>
+                        <a href="#" onclick="showSignupModal()">Sign Up</a>
+                    </div>
+                </div>
+            </li>
+        </ul>
+            
+    </div>
+</header>   
+
+    <!-- ===================== Header End =================== -->
+
+    
+    <!-- ===================== Contact Start ================ -->
+      
+            <section class="contact-us">
+
+                <div class="c-container">
+                    <div class="wow animate__animated animate__fadeInUp"  data-wow-delay=".3s">
+                         <center>
+                              <div class="main">
+                                   <h1>Contact Us</h1><br>
+                                   <p>For any queries Contact Us</p>
+                             </div>
+                         </div>
+                         </center>
+                 </div>
+                </div>               
+                
+                <div class="c-container">
+                     <div class="wow animate__animated animate__fadeInLeft"  data-wow-delay=".3s">
+                           <div class="page-1">
+
+                                <section>
+                                      <i class="fa fa-map-marker fa-3x" aria-hidden="true"></i>
+                                      <h2>Address</h2>
+                                      <p>No 11 Ganga Nagar 1st street, 
+                                         Annanagar,
+                                         Chennai </p>
+                                </section>
+
+                                 <section>
+                                       <i class="fa fa-phone fa-3x" aria-hidden="true"></i>
+                                       <h2>Phone</h2>
+                                       <p>+91 9876543210</p>
+                                 </section>
+
+                              <section>
+                                  <i class="fa fa-envelope fa-3x" aria-hidden="true"></i>
+                                  <h2>E-mail</h2>
+                                  <p>a2znuts0511@gmail.com</p>
+                              </section>
+
+                              <section>
+                                  <i class="fa fa-instagram fa-3x" aria-hidden="true"></i>
+                                  <h2>Instagram</h2>
+                                  <p>a2z_2021</p>
+                              </section>
+
+                              <section>
+                                  <i class="fa fa-facebook fa-3x" aria-hidden="true"></i>
+                                  <h2>Facebook</h2>
+                                  <p>A2Z Nuts</p>
+                              </section> 
+                           </div>
+                    </div>
+
+                    <div class="wow animate__animated animate__fadeInRight"  data-wow-delay=".3s">
+                          <form>
+                              <div class="contact-form">
+                                   <span>Name</span>
+                                   <input type="text" required>
+                                   <br><br><br><br>
+                                   <span>E-mail</span>
+                                   <input type="email" required>
+                                   <br><br><br><br>
+                                   <span>Your Message</span>
+                                   <textarea name="text"></textarea>
+                                   <br><br><br><br>
+                                  <center><input type="submit" name="submit"></center>
+                              </div>
+                          </form>
+                    </div>
+
+                </div> 
+
+            </section>
+    <!-- ===================== Contact End  ================= -->
+
+    <!-- ===================== Call to action start =================== -->
+
+    <section class="visit-us">
+        <div class="container">
+            <div class="container-inner">
+                <div class="box wow animate__animated animate__fadeIn" data-wow-delay=".2s">
+                    <h1>Visit Our Store</h1>
+                    <p>Our shop is a heaven for health enthusiasts, food lovers, and 
+                        anyone looking to enjoy the finest quality nuts and dried fruits. </p>
+                </div>
+                <div class="box visit wow animate__animated animate__fadeIn" data-wow-delay=".2s">
+                    <img src="img/shop.jpg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== Call to action start =================== -->
+
+    <!-- ===================== Footer Start =================== -->
+
+    <section class="footer wow animate__animated animate__fadeIn" data-wow-delay=".2s" style="background-image: url(img/bg-icon.png);">
+        <div class="container">
+            <div class="container-inner">
+                <div class="box">
+                    <label for="" class="logo">Aram<span>Nar</span>pavi</label>
+                    <p>Whether you’re stocking up on your favorites, 
+                        discovering new flavors, or looking for the perfect gift, we’re here to provide an 
+                        exceptional shopping experience. We look forward to welcoming you soon!</p>
+                </div>
+                <div class="box">
+                    <h1>Address</h1>
+                    <div class="address">
+                        <i class="fa fa-location-arrow"></i> <a>123 Streeet, Anna Nagar, Chennai</a><br>
+                        <i class="fa fa-phone"></i> <a>+91 9876543210</a><br>
+                        <i class="fa fa-envelope"></i> <a>info@example.com</a>
+                    </div>
+                </div>
+                <div class="box">
+                    <h1>Quick Links</h1>
+                    <div class="links">
+                        <a href="about.html"><i class="fa fa-chevron-right"></i> About Us</a>
+                        <a href="contact.html"><i class="fa fa-chevron-right"></i> Contact Us</a>
+                        <a href="product.html"><i class="fa fa-chevron-right"></i> Our Products</a>
+                        <a href="service.html"><i class="fa fa-chevron-right"></i> Our Services</a>
+                    </div>
+                </div>
+                <div class="box">
+                    <h1>Follow Us</h1>
+                    <div class="follow">
+                        <i class="fa fa-instagram"></i>
+                        <i class="fa fa-facebook"></i>
+                        <i class="fa fa-whatsapp"></i><br>
+                        <button type="submit" class="signup"><i class="fa fa-chevron-right"></i>SignUp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <a href="#" class="sitename">
+                <i class="fa fa-copyright"></i>
+                Aram Narpavi, <span>All Rights Reserved.</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===================== Footer End =================== -->
+
+        <!-- ============ Js Libraries Used =============== -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.2/jquery.min.js" integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js" integrity="sha512-XtmMtDEcNz2j7ekrtHvOVR4iwwaD6o/FUJe6+Zq+HgcCsk3kj4uSQQR8weQ2QVj1o0Pk6PwYLohm206ZzNfubg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js" integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js" integrity="sha512-Eak/29OTpb36LLo2r47IpVzPBLXnAMPAVypbSZiZ4Qkf8p/7S/XRG5xp7OKWPPYfJT6metI+IORkR5G8F900+g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+        <!-- ============= js end ===================== -->
+        <script type="text/javascript">
+            $('.myslider').slick({
+                infinite: true,
+                speed: 1000,
+                slidesToShow: 1,
+                autoplay: true,
+                autoplaySpeed: 4000,
+                adaptiveHeight: false,
+                fade: true,
+                cssEase: 'linear',
+            });
+
+            // ========== Testimonial carousel start =======//
+            $(document).ready(function(){
+                var owl = $('.owl-carousel').owlCarousel({
+                loop:true,
+                margin:22,
+                nav:false,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 500,
+                dots: false,
+                responsive:{
+                    0:{
+                        items:1
+                    },
+                    760:{
+                        items:2
+                    },
+                    1100:{
+                        items:3
+                    }
+                }
+            })
+            // ======== custom button ======== //
+
+            $('.customNextBtn').click(function() {
+                owl.trigger('next.owl.carousel');
+            });
+            $('.customPreviousBtn').click(function() {
+                owl.trigger('prev.owl.carousel');
+            });
+
+            });
+	
+            // wow js initialization //
+
+            new WOW().init();
+
+        </script>
+    
+    </body>
+</html>

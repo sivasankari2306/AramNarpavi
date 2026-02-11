@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - Aram Narpavi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <!-- Same header as main.html -->
+    
+    <div class="order-confirmation" style="max-width: 800px; margin: 100px auto; padding: 40px; text-align: center;">
+        <i class="fa fa-check-circle" style="font-size: 80px; color: #4CAF50; margin-bottom: 20px;"></i>
+        <h1 style="color: #583922; margin-bottom: 10px;">Order Confirmed!</h1>
+        <p style="color: #666; font-size: 18px; margin-bottom: 30px;">
+            Thank you for your order. Your order has been successfully placed.
+        </p>
+        
+        <div id="orderDetails" style="background: #f9f5f0; padding: 30px; border-radius: 10px; margin: 30px 0;">
+            <!-- Order details will be loaded here -->
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="profile.html#orders" style="display: inline-block; padding: 12px 30px; background: #583922; color: white; text-decoration: none; border-radius: 5px; margin-right: 10px;">
+                View Order Details
+            </a>
+            <a href="product.html" style="display: inline-block; padding: 12px 30px; background: #f0f0f0; color: #333; text-decoration: none; border-radius: 5px;">
+                Continue Shopping
+            </a>
+        </div>
+    </div>
+    
+    <script src="js/order-summary.js"></script>
+    <script src="js/session-manager.js"></script>
+    <script src="js/orders.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get order ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+        const orderDetails = document.getElementById('orderDetails');
+        
+        // Function to save order to user's profile
+        function saveOrderToUserProfile(orderData) {
+            const user = JSON.parse(localStorage.getItem('current_user'));
+            if (!user) {
+                console.log('No user logged in, cannot save order to profile');
+                return;
+            }
+            
+            // Create a proper order object
+            const order = {
+                orderId: orderData.orderId || 'ORD' + Date.now(),
+                userId: user.email,
+                userEmail: user.email,
+                userName: user.name,
+                date: orderData.orderDate || new Date().toISOString(),
+                status: orderData.status || 'Confirmed',
+                paymentMethod: orderData.paymentMethod || 'Online Payment',
+                totalAmount: orderData.totalAmount || 0,
+                items: orderData.items || [],
+                shippingAddress: orderData.shippingAddress || {},
+                billingAddress: orderData.billingAddress || {}
+            };
+            
+            // Get all orders from localStorage
+            let allOrders = JSON.parse(localStorage.getItem('user_orders')) || {};
+            
+            // Initialize user's orders array if it doesn't exist
+            if (!allOrders[user.email]) {
+                allOrders[user.email] = [];
+            }
+            
+            // Check if order already exists
+            const existingOrderIndex = allOrders[user.email].findIndex(o => o.orderId === order.orderId);
+            if (existingOrderIndex === -1) {
+                // Add new order
+                allOrders[user.email].unshift(order); // Add to beginning for newest first
+            } else {
+                // Update existing order
+                allOrders[user.email][existingOrderIndex] = order;
+            }
+            
+            // Save back to localStorage
+            localStorage.setItem('user_orders', JSON.stringify(allOrders));
+            
+            // Also save to a separate orders array for all users
+            let a2zOrders = JSON.parse(localStorage.getItem('a2z_orders')) || [];
+            const globalOrderIndex = a2zOrders.findIndex(o => o.orderId === order.orderId);
+            
+            if (globalOrderIndex === -1) {
+                a2zOrders.unshift(order);
+            } else {
+                a2zOrders[globalOrderIndex] = order;
+            }
+            
+            localStorage.setItem('a2z_orders', JSON.stringify(a2zOrders));
+            
+            console.log('Order saved to user profile:', order);
+        }
+        
+        if (orderId) {
+            // Try to get order from localStorage
+            const orderData = JSON.parse(localStorage.getItem('current_order'));
+            
+            if (orderData && orderData.orderId === orderId) {
+                // Save order to user profile
+                saveOrderToUserProfile(orderData);
+                displayOrderDetails(orderData);
+            } else {
+                // Fallback: try to get from user_orders
+                const user = JSON.parse(localStorage.getItem('current_user'));
+                if (user) {
+                    const orders = JSON.parse(localStorage.getItem('user_orders')) || {};
+                    const userOrders = orders[user.email] || [];
+                    const order = userOrders.find(o => o.orderId === orderId);
+                    
+                    if (order) {
+                        displayOrderDetails(order);
+                    } else {
+                        orderDetails.innerHTML = `
+                            <h3 style="color: #583922; margin-bottom: 20px;">Order #${orderId}</h3>
+                            <p>Thank you for your order!</p>
+                            <p>Your order details will be available in your profile.</p>
+                        `;
+                    }
+                }
+            }
+        } else {
+            // No order ID in URL, try to get last order
+            const orderData = JSON.parse(localStorage.getItem('current_order'));
+            if (orderData) {
+                // Save order to user profile
+                saveOrderToUserProfile(orderData);
+                displayOrderDetails(orderData);
+            } else {
+                orderDetails.innerHTML = `
+                    <p>Thank you for your order!</p>
+                    <p>View your order details in your profile page.</p>
+                `;
+            }
+        }
+        
+        function displayOrderDetails(order) {
+            let itemsHtml = '';
+            if (order.items && order.items.length > 0) {
+                itemsHtml = '<div style="text-align: left; margin: 20px 0;">';
+                order.items.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    itemsHtml += `
+                        <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #ddd;">
+                            <span>${item.name} × ${item.quantity}</span>
+                            <span>₹${itemTotal}</span>
+                        </div>
+                    `;
+                });
+                itemsHtml += '</div>';
+            }
+            
+            const orderDate = new Date(order.orderDate || order.date).toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            orderDetails.innerHTML = `
+                <h3 style="color: #583922; margin-bottom: 20px;">Order #${order.orderId}</h3>
+                <p><strong>Order Date:</strong> ${orderDate}</p>
+                <p><strong>Status:</strong> ${order.status || 'Confirmed'}</p>
+                <p><strong>Payment Method:</strong> ${order.paymentMethod || 'Online Payment'}</p>
+                <div style="margin: 20px 0;">
+                    <h4 style="color: #583922; margin-bottom: 10px;">Order Items:</h4>
+                    ${itemsHtml}
+                </div>
+                <div style="text-align: right; font-size: 18px; font-weight: bold; color: #583922; margin-top: 20px;">
+                    Total Amount: ₹${order.totalAmount || 0}
+                </div>
+            `;
+        }
+        
+        // Clear current order from localStorage after 5 seconds (optional)
+        setTimeout(() => {
+            localStorage.removeItem('current_order');
+        }, 5000);
+    });
+</script>
+</body>
+</html>
